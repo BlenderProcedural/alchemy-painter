@@ -1,0 +1,48 @@
+/* Alchemy Painter, documentation */
+:root { --bg: #101214; --up: #1c2023; --fg: #eceae6; --soft: #a9adb1; --line: rgba(255, 255, 255, .14); --neon: #ff5a48; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; -webkit-text-size-adjust: 100%; background: var(--bg); color-scheme: dark; }
+body { font: 400 16.5px/1.6 Archivo, "Helvetica Neue", Arial, sans-serif; color: #d3d3d1; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .25em; text-decoration-color: rgba(255, 255, 255, .45); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--neon); outline-offset: 3px; }
+h1, h2, h3, h4 { color: var(--fg); font-stretch: 110%; }
+header { padding: 26px max(28px, calc(50vw - 520px)) 52px; border-bottom: 1px solid var(--line); }
+header > p:first-child { font-weight: 600; color: var(--fg); }
+h1 { font-weight: 640; font-size: clamp(44px, 8.5vw, 92px); line-height: 1; letter-spacing: -.042em; margin: 56px 0 20px -.04em; }
+.lead { font-size: 19px; line-height: 1.5; max-width: 34em; color: var(--soft); }
+.wrap { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 56px; }
+nav { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow: auto; padding: 44px 0; font-size: 14.5px; line-height: 1.3; scrollbar-width: thin; }
+nav a { display: block; padding: 5px 0; text-decoration: none; color: var(--soft); }
+nav a:hover { color: #fff; }
+main { padding: 0 0 70px; min-width: 0; }
+section { padding: 44px 0 48px; border-bottom: 1px solid var(--line); }
+h2 { font-weight: 600; font-size: 36px; line-height: 1.08; letter-spacing: -.024em; margin-bottom: 18px; text-wrap: balance; }
+h3 { font-weight: 600; font-size: 21px; line-height: 1.2; letter-spacing: -.015em; margin: 34px 0 8px; }
+h4 { font-weight: 600; font-size: 17px; margin: 24px 0 6px; }
+p { margin-bottom: 13px; max-width: 42em; text-wrap: pretty; }
+ol, ul { padding-left: 24px; margin-bottom: 16px; max-width: 42em; }
+li { margin-bottom: 8px; padding-left: 4px; }
+li::marker { color: var(--soft); }
+b { font-weight: 600; color: var(--fg); }
+kbd { background: #2b3034; color: #fff; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); padding: 1px 7px 2px; font: 500 .84em Archivo, sans-serif; white-space: nowrap; }
+code { font: .9em Consolas, ui-monospace, monospace; background: var(--up); padding: 1px 5px; border-radius: 3px; overflow-wrap: anywhere; }
+.note { background: var(--up); color: var(--fg); padding: 14px 18px; border-radius: 6px; }
+figure { margin: 22px 0 26px; }
+figure img { display: block; width: 100%; height: auto; }
+figure.narrow { max-width: 430px; }
+figcaption { font-size: 14px; margin-top: 8px; color: var(--soft); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.scroll { overflow-x: auto; margin: 10px 0 22px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.45; }
+th, td { text-align: left; vertical-align: top; padding: 9px 14px 9px 0; border-top: 1px solid var(--line); }
+th { font-weight: 500; color: var(--soft); border-top: 0; }
+td:first-child { color: var(--fg); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 12px; font-size: 13px; line-height: 1.3; }
+.grid img { width: 100%; height: auto; display: block; margin-bottom: 6px; }
+#changes { border-bottom: 0; }
+footer { border-top: 1px solid var(--line); color: var(--soft); padding: 30px max(28px, calc(50vw - 520px)) 44px; font-size: 14px; }
+@media (max-width: 1096px) { .wrap { padding: 0 28px; } }
+@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; } nav { position: static; max-height: none; columns: 2; column-gap: 24px; padding: 28px 0 24px; border-bottom: 1px solid var(--line); } }
+@media (max-width: 560px) { header, footer { padding-left: 18px; padding-right: 18px; } .wrap { padding: 0 18px; } h2 { font-size: 30px; } .pair { grid-template-columns: 1fr; } table { font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

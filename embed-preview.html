@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Store preview: Alchemy Painter</title>
+<meta name="robots" content="noindex">
+<style>body { margin: 0; background: #fff; font: 16px/1.5 Arial, sans-serif; color: #222; } main { width: 832px; max-width: 100%; margin: 30px auto; } #h { position: sticky; top: 0; background: #222; color: #fff; padding: 8px 16px; font-size: 14px; }</style>
+</head>
+<body>
+<!-- How the page looks in the description of the store. The line at the top shows the height that belongs into description_iframe.html. -->
+<p id="h" style="margin:0">Measuring …</p>
+<main>
+<iframe id="f" src="index.html" title="Alchemy Painter" width="100%" height="16000" frameborder="0" allowfullscreen style="width:100%;height:auto;aspect-ratio:832/16000;border:0;display:block"></iframe>
+</main>
+<script>
+addEventListener('message', function (e) {
+  if (!e.data || e.data.type !== 'alchemy-painter-height') return;
+  var f = document.getElementById('f'), h = Math.ceil(e.data.height * 832 / f.clientWidth);
+  document.getElementById('h').textContent = 'Page height at 832 px: ' + h + ' px. The frame has ' + Math.round(f.clientHeight * 832 / f.clientWidth) + ' px.';
+});
+</script>
+</body>
+</html>

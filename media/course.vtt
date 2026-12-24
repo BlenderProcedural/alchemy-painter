@@ -1,0 +1,1133 @@
+WEBVTT
+
+1
+00:00:03.120 --> 00:00:07.570
+Hi, and welcome to Alchemy Painter. In this video you learn all of it,
+
+2
+00:00:07.570 --> 00:00:11.830
+from the very first click to finished textures in your game engine.
+
+3
+00:00:12.369 --> 00:00:17.479
+You will drop materials onto a model, paint with brushes that lay down metal,
+
+4
+00:00:17.479 --> 00:00:20.664
+rust and mud, let real drops run down the paint,
+
+5
+00:00:20.664 --> 00:00:24.712
+turn a photo into a material, and build textures of your own.
+
+6
+00:00:24.712 --> 00:00:28.760
+Every chapter stands on its own, so feel free to jump around.
+
+7
+00:00:36.386 --> 00:00:40.892
+You need Blender four point five or newer. Leave the zip file as it is,
+
+8
+00:00:40.892 --> 00:00:45.714
+drag it into the Blender window, and confirm. That's the whole installation.
+
+9
+00:00:45.714 --> 00:00:48.316
+Alchemy Painter never needs the internet.
+
+10
+00:00:48.856 --> 00:00:53.431
+At the top right of the 3D view there is now a button called Alchemy Painter.
+
+11
+00:00:53.431 --> 00:00:57.886
+Click it, and the workspace opens. Your own layouts stay just as they were.
+
+12
+00:01:00.153 --> 00:01:03.738
+Here is a plain gray truck. No UV map, no materials,
+
+13
+00:01:03.738 --> 00:01:08.080
+nothing prepared. Take a material from the shelf at the bottom,
+
+14
+00:01:08.080 --> 00:01:09.873
+and drag it onto the body.
+
+15
+00:01:10.413 --> 00:01:15.572
+The part under the mouse lights up. Let go, and Alchemy Painter does the boring work
+
+16
+00:01:15.572 --> 00:01:19.749
+for you. It unwraps the model, measures every edge and every cavity,
+
+17
+00:01:19.749 --> 00:01:24.909
+and puts the material on. Look at the paint: it's chipped exactly where a real truck
+
+18
+00:01:24.909 --> 00:01:25.953
+would be chipped.
+
+19
+00:01:26.493 --> 00:01:29.492
+The tires get old rubber, and the rims get steel.
+
+20
+00:01:29.492 --> 00:01:33.593
+Every object that gets a material becomes a texture set of its own.
+
+21
+00:01:34.133 --> 00:01:38.614
+Hold Control while you drag, and only one part gets the material.
+
+22
+00:01:38.614 --> 00:01:43.853
+A wheel, a lamp, a single screw. Whatever hangs together counts as one part.
+
+23
+00:01:46.120 --> 00:01:49.457
+Let's have a quick look around. At the bottom is the shelf,
+
+24
+00:01:49.457 --> 00:01:51.549
+with everything that is ready to use.
+
+25
+00:01:52.090 --> 00:01:55.196
+On the left are the tools. Rest the mouse on a button,
+
+26
+00:01:55.196 --> 00:01:58.130
+and it tells you what it does and which key it has.
+
+27
+00:01:58.670 --> 00:02:01.821
+On the right, from top to bottom: your texture sets,
+
+28
+00:02:01.821 --> 00:02:05.882
+the layers of the chosen set, and the settings of the chosen layer.
+
+29
+00:02:05.882 --> 00:02:08.610
+What you pick above is what you change below.
+
+30
+00:02:09.150 --> 00:02:14.189
+Along the top is the brush bar. At its end you choose what the view shows,
+
+31
+00:02:14.189 --> 00:02:17.390
+open the 2D view, change the light, and export.
+
+32
+00:02:17.930 --> 00:02:20.859
+Hold Shift, and drag with the right mouse button:
+
+33
+00:02:20.859 --> 00:02:23.788
+the light moves around your model. Do that often.
+
+34
+00:02:23.788 --> 00:02:26.299
+Roughness only shows when the light moves.
+
+35
+00:02:26.840 --> 00:02:30.908
+And if you prefer your own layout, you don't have to use this one.
+
+36
+00:02:30.908 --> 00:02:34.730
+The same tools and layers are in the sidebar of every 3D view.
+
+37
+00:02:34.730 --> 00:02:37.319
+Press N, and open the Alchemy Painter tab.
+
+38
+00:02:39.586 --> 00:02:44.796
+The shelf has six tabs. Materials are complete looks with layers and masks.
+
+39
+00:02:44.796 --> 00:02:50.006
+Textures are single surfaces that tile. Masks decide where something shows.
+
+40
+00:02:50.006 --> 00:02:54.382
+Then there are brushes, alphas, which are shapes for the brush,
+
+41
+00:02:54.382 --> 00:02:55.146
+and stamps.
+
+42
+00:02:55.686 --> 00:02:59.254
+Search finds names, and also what things are made of.
+
+43
+00:02:59.254 --> 00:03:01.946
+Type rust, and you get everything rusty.
+
+44
+00:03:02.486 --> 00:03:07.160
+The star puts something into your favorites, and Recent remembers what you used
+
+45
+00:03:07.160 --> 00:03:07.456
+last.
+
+46
+00:03:07.996 --> 00:03:11.434
+The plus button saves your own work into the open tab,
+
+47
+00:03:11.434 --> 00:03:14.936
+and the arrow beside it brings in your files: pictures,
+
+48
+00:03:14.936 --> 00:03:19.138
+logos as SVG, brush packs, or a texture zip straight from the web.
+
+49
+00:03:19.138 --> 00:03:21.876
+You can also just drop files onto the view.
+
+50
+00:03:24.120 --> 00:03:28.346
+A texture set is one material with its own layers and its own textures.
+
+51
+00:03:28.346 --> 00:03:32.216
+Click a line in the list, or simply click that part of the model,
+
+52
+00:03:32.216 --> 00:03:33.050
+to work on it.
+
+53
+00:03:33.590 --> 00:03:38.122
+The eye hides the parts of a set, so you can reach what's behind them.
+
+54
+00:03:38.122 --> 00:03:40.130
+With Alt you see only this one.
+
+55
+00:03:40.670 --> 00:03:43.748
+The size of the textures can be changed at any time,
+
+56
+00:03:43.748 --> 00:03:47.477
+from five hundred twelve up to four thousand ninety-six pixels.
+
+57
+00:03:47.477 --> 00:03:51.029
+Alchemy Painter remembers your strokes, not just the pixels.
+
+58
+00:03:51.029 --> 00:03:53.160
+So paint stays sharp when you go up.
+
+59
+00:03:53.700 --> 00:03:58.001
+Color, metal, roughness and height are there from the start.
+
+60
+00:03:58.001 --> 00:04:01.443
+With the plus you add more channels: glow, coat,
+
+61
+00:04:01.443 --> 00:04:05.243
+sheen, glass, skin, brushed metal with its direction,
+
+62
+00:04:05.243 --> 00:04:08.900
+and four channels of your own, with your own names.
+
+63
+00:04:09.440 --> 00:04:13.425
+Is your model spread over several UV tiles? Press Use Tiles,
+
+64
+00:04:13.425 --> 00:04:15.750
+and all of them are painted as one.
+
+65
+00:04:16.290 --> 00:04:20.065
+Does your model already have materials? Press Start Texturing.
+
+66
+00:04:20.065 --> 00:04:23.048
+Its colors and pictures become the lowest layers,
+
+67
+00:04:23.048 --> 00:04:25.850
+and you can always get the old materials back.
+
+68
+00:04:28.120 --> 00:04:32.211
+Every material is a stack of layers, like sheets of paper.
+
+69
+00:04:32.211 --> 00:04:36.797
+The one on top covers the ones below. Each row shows the content,
+
+70
+00:04:36.797 --> 00:04:39.759
+the mask, the blend mode, and the opacity.
+
+71
+00:04:40.300 --> 00:04:44.047
+Pick the paint layer, click its color, and choose another one.
+
+72
+00:04:44.047 --> 00:04:47.070
+The wear and the dirt stay exactly where they are.
+
+73
+00:04:47.610 --> 00:04:51.560
+The eye hides a layer. Alt and click shows it alone.
+
+74
+00:04:52.100 --> 00:04:55.385
+Opacity and blending are right there in the row.
+
+75
+00:04:55.385 --> 00:04:59.630
+Drag a row to move it, also into a group. A group is a folder,
+
+76
+00:04:59.630 --> 00:05:03.189
+with one mask and one opacity for everything inside.
+
+77
+00:05:03.730 --> 00:05:08.840
+With this menu you choose a channel. Now the blend modes and opacities belong to
+
+78
+00:05:08.840 --> 00:05:12.225
+this channel only. So a layer can multiply its color,
+
+79
+00:05:12.225 --> 00:05:14.269
+and still replace the roughness.
+
+80
+00:05:14.810 --> 00:05:18.221
+To build something yourself, start with these buttons.
+
+81
+00:05:18.221 --> 00:05:22.074
+Fill covers the model with values, a texture, or image files.
+
+82
+00:05:22.074 --> 00:05:26.560
+Paint is for the brush. And a filter layer changes everything below it.
+
+83
+00:05:27.100 --> 00:05:30.943
+A layer can lie on the model in different ways.
+
+84
+00:05:30.943 --> 00:05:35.686
+Triplanar is almost always right, because it has no seams.
+
+85
+00:05:35.686 --> 00:05:39.693
+There's also UV, planar, cylinder, sphere, decal,
+
+86
+00:05:39.693 --> 00:05:40.430
+and path.
+
+87
+00:05:40.970 --> 00:05:44.623
+And when a stack is finished, flatten it. The layers become one,
+
+88
+00:05:44.623 --> 00:05:48.620
+and the old ones wait in a hidden group, in case you change your mind.
+
+89
+00:05:50.886 --> 00:05:54.909
+Masks are the heart of Alchemy Painter. White shows the layer,
+
+90
+00:05:54.909 --> 00:05:58.996
+black hides it. And a smart mask knows the shape of your model.
+
+91
+00:05:59.536 --> 00:06:03.142
+Take the chips in this paint. That's a mask called Edge Wear.
+
+92
+00:06:03.142 --> 00:06:06.216
+Turn up the amount, and the paint wears off further,
+
+93
+00:06:06.216 --> 00:06:07.576
+always along the edges.
+
+94
+00:06:08.116 --> 00:06:11.411
+A mask is a small stack of its own. Add an effect:
+
+95
+00:06:11.411 --> 00:06:14.573
+dirt in the cavities, dust on whatever faces up,
+
+96
+00:06:14.573 --> 00:06:18.592
+leaks that run down from the edges, splashes from the ground.
+
+97
+00:06:18.592 --> 00:06:22.216
+Every effect joins the ones below it with a blend mode.
+
+98
+00:06:22.756 --> 00:06:27.040
+Three settings do most of the work. Amount, how much is covered.
+
+99
+00:06:27.040 --> 00:06:31.926
+Contrast, how hard the border is. And seed, for another random variation.
+
+100
+00:06:32.466 --> 00:06:36.494
+You can always paint in a mask by hand. Click its picture in the row,
+
+101
+00:06:36.494 --> 00:06:39.996
+and paint. White adds, and with Control you take away again.
+
+102
+00:06:40.536 --> 00:06:46.018
+And here is a favorite: Another Layer. This rust reads what I paint on a different
+
+103
+00:06:46.018 --> 00:06:49.428
+layer. Wherever I carve a line, rust gathers in it,
+
+104
+00:06:49.428 --> 00:06:50.096
+by itself.
+
+105
+00:06:50.636 --> 00:06:54.145
+If you want hard limits instead, use Mask from Faces.
+
+106
+00:06:54.145 --> 00:06:58.846
+Click faces, islands, or whole parts, and the layer is seen only there.
+
+107
+00:07:01.086 --> 00:07:05.487
+Smart materials have many layers, but you don't have to open them.
+
+108
+00:07:05.487 --> 00:07:08.621
+Drop one onto the model, and this card appears.
+
+109
+00:07:08.621 --> 00:07:13.756
+Colors, wear, rust, dirt, scale. Everything that matters about this material,
+
+110
+00:07:13.756 --> 00:07:15.356
+in a handful of sliders.
+
+111
+00:07:15.896 --> 00:07:19.477
+Watch what Wear does. It doesn't only move one mask.
+
+112
+00:07:19.477 --> 00:07:23.609
+The paint chips, the primer comes through, scratches appear,
+
+113
+00:07:23.609 --> 00:07:27.396
+and the metal starts to shine. One slider, many layers.
+
+114
+00:07:27.936 --> 00:07:31.256
+New Colors shuffles the palette. Click until you like it.
+
+115
+00:07:31.796 --> 00:07:35.764
+And here is the best part. Swap replaces the whole material,
+
+116
+00:07:35.764 --> 00:07:41.188
+and your wear, your dirt, and everything you painted into the masks stays where it
+
+117
+00:07:41.188 --> 00:07:41.386
+is.
+
+118
+00:07:41.926 --> 00:07:44.590
+You can build this into your own materials too.
+
+119
+00:07:44.590 --> 00:07:47.538
+Put your layers into a group, right-click any value,
+
+120
+00:07:47.538 --> 00:07:51.506
+and choose Add to Smart Controls. Save the group with the plus button,
+
+121
+00:07:51.506 --> 00:07:53.376
+and you've made a smart material.
+
+122
+00:07:53.916 --> 00:07:57.572
+And if your model has many parts, press Dress the Model.
+
+123
+00:07:57.572 --> 00:08:02.990
+Alchemy Painter reads the names of the parts, and suggests a material for each one.
+
+124
+00:08:02.990 --> 00:08:06.776
+Tires become rubber, windows become glass. Choose a style,
+
+125
+00:08:06.776 --> 00:08:09.256
+change what you don't like, and start.
+
+126
+00:08:11.519 --> 00:08:16.369
+Now let's paint. Add a paint layer, and take a brush from the shelf.
+
+127
+00:08:16.369 --> 00:08:20.434
+One stroke puts down color, metal, roughness, and relief,
+
+128
+00:08:20.434 --> 00:08:21.289
+all at once.
+
+129
+00:08:21.829 --> 00:08:26.050
+The brush lives on the surface of the model. It goes around corners,
+
+130
+00:08:26.050 --> 00:08:29.091
+across UV seams, and from one object to the next,
+
+131
+00:08:29.091 --> 00:08:29.960
+without a gap.
+
+132
+00:08:30.500 --> 00:08:36.024
+Press the right mouse button, and the most important settings are at your mouse:
+
+133
+00:08:36.024 --> 00:08:37.820
+brush, color, size, shape.
+
+134
+00:08:38.360 --> 00:08:42.989
+Hold Control, and drag with the right button. Sideways is size,
+
+135
+00:08:42.989 --> 00:08:46.590
+up and down is hardness. Or use the bracket keys.
+
+136
+00:08:47.129 --> 00:08:51.220
+Control while you paint erases. X swaps the two colors.
+
+137
+00:08:51.220 --> 00:08:55.460
+And P picks up color, metal and roughness from the model.
+
+138
+00:08:56.000 --> 00:08:59.525
+Every channel has its own switch. Leave only height on,
+
+139
+00:08:59.525 --> 00:09:04.525
+and you sculpt the surface. Only roughness, and you wipe shiny traces over the
+
+140
+00:09:04.525 --> 00:09:04.910
+paint.
+
+141
+00:09:05.450 --> 00:09:09.481
+The brush can also paint with any texture from the shelf,
+
+142
+00:09:09.481 --> 00:09:13.158
+and use any picture as its shape. Leaves, scratches,
+
+143
+00:09:13.158 --> 00:09:14.290
+treads, letters.
+
+144
+00:09:14.830 --> 00:09:18.895
+Some brushes follow your hand like a ribbon. Tape,
+
+145
+00:09:18.895 --> 00:09:22.880
+welds, ropes, zippers. One band, without a break.
+
+146
+00:09:25.120 --> 00:09:29.259
+Click once, hold Shift, and click again: a straight line.
+
+147
+00:09:29.799 --> 00:09:34.624
+Symmetry paints the other side for you. A right-click on the button gives you the
+
+148
+00:09:34.624 --> 00:09:36.589
+axes, and copies around a center.
+
+149
+00:09:37.129 --> 00:09:41.142
+Lazy Mouse pulls the brush behind the mouse on a string.
+
+150
+00:09:41.142 --> 00:09:43.220
+Perfect for calm, even lines.
+
+151
+00:09:43.759 --> 00:09:48.699
+A stencil hangs in front of the view, and paint only goes through where the picture
+
+152
+00:09:48.699 --> 00:09:52.269
+is bright. Hold S to move it, and use the wheel to scale it.
+
+153
+00:09:52.809 --> 00:09:57.477
+Fill colors a face, an island, or a whole part with a single click.
+
+154
+00:09:57.477 --> 00:10:03.328
+Smudge pulls the paint along like a finger. Clone copies from another place; Alt and
+
+155
+00:10:03.328 --> 00:10:05.069
+click chooses where from.
+
+156
+00:10:05.609 --> 00:10:10.528
+Quick Mask is your masking tape. Press Y, and cover what must stay clean.
+
+157
+00:10:10.528 --> 00:10:15.379
+Press Y again, and spray over it. Then take the tape off with Alt and Y.
+
+158
+00:10:15.919 --> 00:10:19.676
+And with the 2D view, you paint directly on the texture,
+
+159
+00:10:19.676 --> 00:10:22.829
+right beside the model. Same brush, same tools.
+
+160
+00:10:23.369 --> 00:10:27.806
+Don't worry about mistakes. Control and Z takes back one stroke at a time,
+
+161
+00:10:27.806 --> 00:10:32.302
+and you can change the size of the texture or unwrap the model again later.
+
+162
+00:10:32.302 --> 00:10:34.819
+Your strokes are simply painted once more.
+
+163
+00:10:37.086 --> 00:10:41.335
+Now for something really fun. These brushes don't paint.
+
+164
+00:10:41.335 --> 00:10:45.432
+They throw things. Real drops, real dust, real sparks,
+
+165
+00:10:45.432 --> 00:10:47.556
+with weight, speed and wind.
+
+166
+00:10:48.096 --> 00:10:51.417
+Take Heavy Rain, and hold the button over the hood.
+
+167
+00:10:51.417 --> 00:10:54.999
+The drops fall, hit the metal, run down over the shape,
+
+168
+00:10:54.999 --> 00:10:58.060
+join each other, and drip off the edge. Let go,
+
+169
+00:10:58.060 --> 00:10:58.906
+and they dry.
+
+170
+00:10:59.446 --> 00:11:03.400
+Honey is thick, and slow. Thin paint races down,
+
+171
+00:11:03.400 --> 00:11:05.706
+and leaves long, thin noses.
+
+172
+00:11:06.246 --> 00:11:10.551
+Grains behave differently. Sand and snow slide off steep places,
+
+173
+00:11:10.551 --> 00:11:13.846
+and pile up where it's flat, and in every hollow.
+
+174
+00:11:14.386 --> 00:11:19.066
+And sparks fly in a curve, bounce off, and burn their marks into the paint.
+
+175
+00:11:19.606 --> 00:11:22.759
+In the brush settings you can change all of it:
+
+176
+00:11:22.759 --> 00:11:28.060
+amount, thickness, weight, wind, turbulence. And because it's a stroke like any
+
+177
+00:11:28.060 --> 00:11:32.756
+other, it paints color, relief and masks, and Control Z takes it back.
+
+178
+00:11:35.020 --> 00:11:39.723
+You can also leave the brush in the box, and let the sky do the work.
+
+179
+00:11:39.723 --> 00:11:43.063
+Press Weather the Model, choose rain, dust, snow,
+
+180
+00:11:43.063 --> 00:11:45.040
+or splashes, and press start.
+
+181
+00:11:45.580 --> 00:11:50.165
+Thousands of drops run down the whole truck, each one on its own way.
+
+182
+00:11:50.165 --> 00:11:53.620
+You get a new layer, and you can change it, mask it,
+
+183
+00:11:53.620 --> 00:11:54.750
+or throw it away.
+
+184
+00:11:57.020 --> 00:12:01.948
+Screws, vents, hatches, warning signs. You don't have to model them.
+
+185
+00:12:01.948 --> 00:12:05.644
+Open Stamps, click one, and it hangs on your mouse.
+
+186
+00:12:05.644 --> 00:12:09.123
+The wheel scales it, Control and wheel turns it.
+
+187
+00:12:09.123 --> 00:12:13.110
+Click, and it sits on the model, with relief and metal.
+
+188
+00:12:13.650 --> 00:12:16.970
+Hold Shift while you click, and you get the next one right away.
+
+189
+00:12:17.510 --> 00:12:22.424
+Signs ask for your text. Any font, any color, and it wears off with the paint,
+
+190
+00:12:22.424 --> 00:12:23.180
+if you like.
+
+191
+00:12:23.720 --> 00:12:28.001
+Decal does the same with your own pictures. Each stamp stays a layer,
+
+192
+00:12:28.001 --> 00:12:30.980
+so you can move it, turn it, or delete it later.
+
+193
+00:12:31.520 --> 00:12:35.529
+A flat picture on a round shape looks wrong. So press Warp.
+
+194
+00:12:35.529 --> 00:12:40.150
+A grid lies over the picture. Pull a point, and the picture follows.
+
+195
+00:12:40.690 --> 00:12:45.849
+Or let Alchemy Painter do it. Warp to the Surface wraps a logo around a pipe or a
+
+196
+00:12:45.849 --> 00:12:47.760
+helmet, without stretching it.
+
+197
+00:12:50.020 --> 00:12:53.854
+Some details follow a line. A weld, a seam, a rope,
+
+198
+00:12:53.854 --> 00:12:57.464
+a stripe of tape. Press eight for the path tool,
+
+199
+00:12:57.464 --> 00:12:59.720
+and click points on the model.
+
+200
+00:13:00.260 --> 00:13:03.522
+Drag a point, and the whole line is painted again.
+
+201
+00:13:03.522 --> 00:13:07.307
+Alt and click makes a corner. When you take another brush,
+
+202
+00:13:07.307 --> 00:13:09.330
+the same line changes its look.
+
+203
+00:13:11.586 --> 00:13:16.525
+Filters change a finished picture. On a layer, they change just this layer.
+
+204
+00:13:16.525 --> 00:13:19.686
+As a filter layer, they change everything below.
+
+205
+00:13:20.226 --> 00:13:24.947
+This is Hand-Painted. The whole truck turns into painted brush strokes,
+
+206
+00:13:24.947 --> 00:13:29.136
+and it stays live. You can still change every layer underneath.
+
+207
+00:13:29.676 --> 00:13:34.278
+There are twenty-six of them. Wet puts water into the low places.
+
+208
+00:13:34.278 --> 00:13:39.518
+Finish makes metal brushed or hammered. Bevel gives a sticker a thickness.
+
+209
+00:13:39.518 --> 00:13:43.766
+And Edge Highlights paints light edges, for stylized models.
+
+210
+00:13:44.306 --> 00:13:49.410
+And there are seven special ones. Water Drops puts real beads on the paint.
+
+211
+00:13:49.410 --> 00:13:54.446
+Peeling Paint curls up at the edges. Panel Gap cuts a door into the metal.
+
+212
+00:13:54.446 --> 00:13:59.686
+And Halftone, Cross-Hatching and Ink Lines turn the whole model into a comic.
+
+213
+00:14:01.953 --> 00:14:05.389
+Every texture on the shelf is a graph, made of nodes.
+
+214
+00:14:05.389 --> 00:14:08.113
+Press Edit, and it opens beside the model.
+
+215
+00:14:08.653 --> 00:14:12.934
+Change a value, and the model follows at once. Everything tiles,
+
+216
+00:14:12.934 --> 00:14:15.343
+and everything is sharp at any size.
+
+217
+00:14:15.883 --> 00:14:20.621
+Let's build one. Bricks give us the pattern. A slope blur chips the edges.
+
+218
+00:14:20.621 --> 00:14:23.695
+Some noise makes every brick a little different.
+
+219
+00:14:23.695 --> 00:14:28.433
+The gradient map colors it. And the output makes the normal map by itself.
+
+220
+00:14:28.973 --> 00:14:32.645
+Click the chain beside a setting, and it appears on the layer.
+
+221
+00:14:32.645 --> 00:14:35.903
+So every layer can use its own value of the same graph.
+
+222
+00:14:36.443 --> 00:14:39.309
+Save it with the plus button, and it's on the shelf,
+
+223
+00:14:39.309 --> 00:14:41.183
+for this model and for all others.
+
+224
+00:14:43.453 --> 00:14:47.263
+Take a photo of a wall with your phone, and just drag it onto the model.
+
+225
+00:14:47.803 --> 00:14:52.725
+A moment later it's a real material. The light and the shadows are gone from the
+
+226
+00:14:52.725 --> 00:14:57.831
+color. The height, the normals, the roughness and the cavities have been worked out
+
+227
+00:14:57.831 --> 00:15:00.723
+from the picture. And it tiles, without a seam.
+
+228
+00:15:01.263 --> 00:15:06.356
+On this sheet you can help a little. Drag the four corners if the photo was taken at
+
+229
+00:15:06.356 --> 00:15:09.690
+an angle. Then set the relief, the size of the details,
+
+230
+00:15:09.690 --> 00:15:10.903
+and how rough it is.
+
+231
+00:15:11.443 --> 00:15:16.479
+One click saves it to the shelf. All of this happens on your own computer.
+
+232
+00:15:16.479 --> 00:15:18.793
+No upload, no account, no waiting.
+
+233
+00:15:19.333 --> 00:15:24.748
+Photos can do even more. Cut Out Elements turns leaves or stones on plain paper into
+
+234
+00:15:24.748 --> 00:15:29.003
+stamps with relief. And Colors from a Picture gives you a palette.
+
+235
+00:15:31.720 --> 00:15:34.982
+Every texture can be mixed with another one. Choose Mix,
+
+236
+00:15:34.982 --> 00:15:38.653
+and pick moss for these bricks. It grows into the joints first,
+
+237
+00:15:38.653 --> 00:15:41.100
+because the two are mixed by their height.
+
+238
+00:15:41.639 --> 00:15:45.932
+And under Weather there are nine more. Moss, snow,
+
+239
+00:15:45.932 --> 00:15:50.053
+puddles, dust, cracks, rust, leaves, worn edges,
+
+240
+00:15:50.053 --> 00:15:54.688
+and wet. One click each, with a slider for the amount.
+
+241
+00:15:54.688 --> 00:15:56.319
+And it still tiles.
+
+242
+00:15:58.586 --> 00:16:02.377
+You have a detailed sculpt, and a simple model for the game?
+
+243
+00:16:02.377 --> 00:16:05.789
+Give both the same name, with low and high at the end.
+
+244
+00:16:05.789 --> 00:16:08.126
+Alchemy Painter finds them by itself.
+
+245
+00:16:08.666 --> 00:16:11.864
+Drag a material onto the simple one. The normals,
+
+246
+00:16:11.864 --> 00:16:14.932
+edges, and cavities come from the detailed one,
+
+247
+00:16:14.932 --> 00:16:18.456
+so the material reacts to every scale and every screw.
+
+248
+00:16:18.996 --> 00:16:22.111
+Under Mesh Maps you find the quality, and the cage,
+
+249
+00:16:22.111 --> 00:16:25.898
+which shows how far the rays start. If you changed your model,
+
+250
+00:16:25.898 --> 00:16:26.936
+press Bake Again.
+
+251
+00:16:27.476 --> 00:16:31.231
+If a detail comes out leaning to one side, paint it straight.
+
+252
+00:16:31.231 --> 00:16:35.110
+Choose Paint Skew, and brush over the screw. The rays stand up,
+
+253
+00:16:35.110 --> 00:16:37.326
+and the detail sits where it should.
+
+254
+00:16:37.866 --> 00:16:40.856
+And when your model changes, press Reload the Model.
+
+255
+00:16:40.856 --> 00:16:45.226
+The new shape comes in, and every stroke you've painted is laid on it again.
+
+256
+00:16:45.766 --> 00:16:50.633
+No bevels on your model? Turn up Round Edges. Hard edges catch the light,
+
+257
+00:16:50.633 --> 00:16:52.566
+without a single new polygon.
+
+258
+00:16:54.820 --> 00:16:58.444
+Under Light you choose the surroundings, and turn them.
+
+259
+00:16:58.444 --> 00:17:02.530
+Below that are the effects of the view: glare, depth of field,
+
+260
+00:17:02.530 --> 00:17:06.022
+vignette, grain, and color. They make a good picture,
+
+261
+00:17:06.022 --> 00:17:08.000
+and never touch your textures.
+
+262
+00:17:08.539 --> 00:17:12.203
+And if you want real depth, switch on Real Displacement.
+
+263
+00:17:12.203 --> 00:17:15.540
+The height of your layers moves the surface itself,
+
+264
+00:17:15.540 --> 00:17:16.979
+bricks, bolts and all.
+
+265
+00:17:17.519 --> 00:17:22.680
+Finished? Then show it. Picture of the Model builds a small photo studio around it,
+
+266
+00:17:22.680 --> 00:17:25.788
+with lights and a backdrop, and takes the picture.
+
+267
+00:17:25.788 --> 00:17:29.829
+Turntable makes a film of it. Your scene stays exactly as it was.
+
+268
+00:17:32.086 --> 00:17:35.707
+Your model is done. Press export at the top right,
+
+269
+00:17:35.707 --> 00:17:39.979
+and choose your program. Unreal, Unity, Godot, a glTF file,
+
+270
+00:17:39.979 --> 00:17:42.296
+and more, or a list of your own.
+
+271
+00:17:42.836 --> 00:17:47.838
+One click writes the textures of all sets, packed and named the way that program
+
+272
+00:17:47.838 --> 00:17:51.526
+wants them. Alchemy Painter asks before it replaces a file.
+
+273
+00:17:52.066 --> 00:17:55.165
+And inside Blender there's nothing to export at all.
+
+274
+00:17:55.165 --> 00:17:59.336
+The material is a normal Blender material, ready for Eevee and Cycles.
+
+275
+00:18:01.586 --> 00:18:06.814
+If a view feels slow, work with textures of one thousand or two thousand pixels,
+
+276
+00:18:06.814 --> 00:18:10.866
+and export at four thousand. The export has a size of its own.
+
+277
+00:18:11.406 --> 00:18:15.941
+Your own presets live outside of the add-on. They survive every update,
+
+278
+00:18:15.941 --> 00:18:20.476
+and with Save as Pack you can hand them to a friend as one single file.
+
+279
+00:18:21.016 --> 00:18:24.473
+Rest the mouse on anything, and it explains itself.
+
+280
+00:18:24.473 --> 00:18:28.676
+And the user guide has every tool, every mask, and every node.
+
+281
+00:18:30.919 --> 00:18:35.683
+That's Alchemy Painter. Take the model you've had lying around for ages,
+
+282
+00:18:35.683 --> 00:18:39.124
+open the shelf, and drag the first material onto it.
+
+283
+00:18:39.124 --> 00:18:39.719
+Have fun!
