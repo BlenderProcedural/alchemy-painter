@@ -30,14 +30,17 @@ figure + .head { padding-top: 36px; padding-bottom: 0; }
 figure + .head + .four { margin-top: 44px; }
 
 /* opening picture */
-.hero > img { width: 100%; height: 520px; object-fit: cover; object-position: 6% 50%; }
+.open > img, .open > .scene { width: 100%; height: 440px; object-fit: cover; object-position: 45% 50%; }
+/* a scene that moves: its picture goes dark, the scene comes up, plays once and stays on its last frame */
+.scene { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s ease .3s; pointer-events: none; }
+.live > .scene { opacity: 1; } .bleed > img { transition: opacity .4s ease; } .live > img { opacity: 0; }
 .hero { position: relative; padding-bottom: 88px; }
 .hero .w { padding-top: 26px; }
 .hero .w div { display: flex; justify-content: space-between; align-items: baseline; margin-top: 18px; }
 .hero p { font-size: 19px; }
 .go { display: flex; gap: 24px; }
 .go a { font-size: 15px; font-weight: 500; }
-.wide .hero > img { height: auto; }
+.wide .open > img { height: auto; } .wide .open > .scene { height: 100%; }
 
 .say h2 { max-width: 620px; }
 .say .cols { margin-top: 28px; color: var(--soft); }
@@ -66,16 +69,18 @@ figure + .head + .four { margin-top: 44px; }
 .tag { position: absolute; bottom: 20px; padding: 4px 11px 5px; background: rgba(16, 18, 20, .78); border-radius: 4px; font-size: 14px; font-weight: 500; pointer-events: none; }
 .tag.l { left: 24px; } .tag.r { right: 24px; }
 
-/* steps under the robots, names under the skulls */
-.steps ol { display: grid; grid-template-columns: repeat(6, 1fr); text-align: center; font-size: 13px; line-height: 1.35; color: var(--soft); padding: 16px 0 0; }
-.steps li { padding: 0 8px; }
-.steps b { display: block; font-size: 16px; font-weight: 600; color: var(--fg); margin-bottom: 2px; }
-.names ol { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; font-size: 14px; line-height: 1.9; color: var(--soft); padding-top: 14px; }
+/* the project, step by step */
+.stack { position: relative; aspect-ratio: 1920 / 873; background: #0b0d10; }
+.stack img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .7s ease; }
+.steps ol { display: grid; grid-template-columns: repeat(7, 1fr); width: 832px; max-width: 100%; margin: 0 auto; padding: 14px 24px 0; }
+.steps button { display: flex; flex-direction: column; justify-content: flex-start; text-align: left; width: 100%; height: 100%; padding: 12px 8px 10px; font-size: 13px; line-height: 1.35; color: var(--soft); border-top: 2px solid var(--line); }
+.steps b { display: block; font-size: 15.5px; font-weight: 600; margin-bottom: 2px; }
+.steps button:hover, .steps button[aria-pressed="true"] b { color: var(--fg); } .steps button[aria-pressed="true"] { border-color: var(--neon); }
 
 /* recordings */
 .view { background: #202224; aspect-ratio: 1440 / 788; }
 .view video { width: 100%; height: 100%; }
-.rec ol { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(7, auto); column-gap: 40px; padding: 24px 32px 0; }
+.rec ol { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(8, auto); column-gap: 40px; padding: 24px 32px 0; }
 .rec ol button { display: block; position: relative; width: 100%; padding: 10px 0 11px; font-weight: 500; line-height: 1.25; border-top: 1px solid var(--line); }
 .rec ol button span { display: block; font-weight: 400; font-size: 14px; line-height: 1.4; margin-top: 1px; color: var(--soft); }
 .rec ol button i { position: absolute; left: 0; top: -1px; height: 2px; width: 0; background: var(--neon); }
@@ -113,7 +118,6 @@ figure + .head + .four { margin-top: 44px; }
 #styles li:first-child button { border-radius: 5px 0 0 5px; } #styles li:last-child button { border-radius: 0 5px 5px 0; }
 
 /* the shelf */
-#skulls { padding-bottom: 60px; }
 .tabs { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); }
 .tabs button { padding: 0 0 11px; font-weight: 500; font-size: 15.5px; color: var(--soft); border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
 .tabs button:hover { color: #fff; }
@@ -129,6 +133,11 @@ figure + .head + .four { margin-top: 44px; }
 .sheet svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .ring { position: absolute; border: 2px solid #fff; border-radius: 5px; pointer-events: none; opacity: 0; box-shadow: 0 0 0 2px rgba(0, 0, 0, .55); }
 .tip { position: absolute; pointer-events: none; opacity: 0; background: #fff; color: #101214; font-weight: 600; font-size: 14.5px; line-height: 1.1; padding: 7px 10px 8px; border-radius: 4px; white-space: nowrap; z-index: 3; }
+
+/* your own materials: the four ways of the menu */
+.ways { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 24px; margin-top: 26px; }
+.ways li { border-top: 1px solid var(--line); padding-top: 12px; font-size: 14px; line-height: 1.45; color: var(--soft); }
+.ways b { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; margin-bottom: 4px; color: var(--fg); letter-spacing: -.01em; }
 
 /* photo */
 .heads { display: grid; grid-template-columns: repeat(5, 1fr); font-size: 14px; color: var(--soft); padding-bottom: 9px; }
@@ -165,10 +174,10 @@ figure + .head + .four { margin-top: 44px; }
 .narrow section { padding-bottom: 68px; } .narrow section.w { padding: 0 18px 68px; }
 .narrow .w { padding-left: 18px; padding-right: 18px; }
 .narrow h1 { font-size: 11.4vw; } .narrow h2 { font-size: 30px; }
-.narrow .hero > img { height: 88vw; object-position: 47% 50%; } .narrow .hero { padding-bottom: 60px; }
+.narrow .open > img, .narrow .open > .scene { height: 88vw; object-position: 29% 50%; } .narrow .hero { padding-bottom: 60px; }
 .narrow .head, .narrow .cols, .narrow .lists, .narrow .rec ol { grid-template-columns: 1fr; } .narrow .hero .w { padding-top: 20px; } .narrow .hero .w div { display: block; margin-top: 12px; } .narrow .hero p { font-size: 17px; } .narrow .go { margin-top: 12px; } .narrow .head { row-gap: 12px; padding-bottom: 26px; } .narrow figure + .head { padding-top: 26px; padding-bottom: 0; } .narrow .cols { row-gap: 14px; }
 .narrow .facts { grid-template-columns: 1fr; row-gap: 0; padding-top: 0; } .narrow .facts div { display: grid; grid-template-columns: 128px 1fr; padding: 9px 0; border-bottom: 1px solid var(--line); }
-.narrow .steps { overflow-x: auto; } .narrow .steps img, .narrow .steps figcaption { width: 210vw; max-width: none; } .narrow .names ol { font-size: 12px; }
+.narrow .stack { aspect-ratio: 4 / 3; } .narrow .stack img { object-position: 26% 50%; } .narrow .steps figcaption { overflow-x: auto; scrollbar-width: none; } .narrow .steps ol { width: 190vw; max-width: none; padding: 12px 18px 0; }
 .narrow .bleed.compare > img { width: 100%; height: 100vw; object-fit: cover; object-position: 30% 50%; }
 .narrow .film > button span { left: 18px; bottom: 16px; font-size: 17px; gap: 12px; } .narrow .film > button span::before { width: 46px; height: 46px; background-size: 26px; }
 .narrow .rec ol { grid-auto-flow: row; grid-template-rows: none; padding: 16px 18px 0; }
@@ -178,4 +187,5 @@ figure + .head + .four { margin-top: 44px; }
 .narrow .tray p { font-size: 13.5px; gap: 12px; } .narrow .tray ul { overflow-x: auto; scrollbar-width: none; gap: 12px; } .narrow #swatches { padding: 7px; margin: -7px; } .narrow #swatches button { width: 50px; height: 50px; } .narrow #swatches li { flex: none; } .narrow #styles { gap: 0; }
 .narrow .tabs { overflow-x: auto; gap: 20px; scrollbar-width: none; } .narrow .about { display: block; } .narrow .about .what { text-align: left; margin-top: 6px; min-height: 24px; }
 .narrow .wall { height: 150vw; } .narrow .sheet { width: 100vw; }
-.narrow .heads { font-size: 11.5px; } .narrow .heads span, .narrow .heads span:first-child { padding-left: 6px; }
+.narrow .photo .m .small { padding: 12px 18px 0; } .narrow .ways { grid-template-columns: 1fr 1fr; gap: 20px 18px; } .narrow .heads { font-size: 11.5px; } .narrow .heads span, .narrow .heads span:first-child { padding-left: 6px; }
+figcaption, li, .steps p, .cols p, .tool p { text-wrap: balance; }

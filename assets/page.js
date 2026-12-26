@@ -121,6 +121,16 @@
     window.__compare = function (v) { done = true; set(v); };
   })();
 
+  /* ---- the project, step by step: the pictures lie on each other, a click brings one up ---- */
+  (function () {
+    var box = $('#stack'), pics = all('img', box), rows = all('#steps button'), cur = -1, vis = false, timer = 0, held = false;
+    function show(i) { cur = i; pics.forEach(function (m, k) { m.style.opacity = k <= i ? 1 : 0; }); rows.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i); }); }
+    function next() { clearTimeout(timer); if (!vis || held || calm) return; timer = setTimeout(function () { show((cur + 1) % pics.length); next(); }, cur === pics.length - 1 ? 4200 : 2100); }
+    rows.forEach(function (b, i) { b.addEventListener('click', function () { held = true; clearTimeout(timer); show(i); }); });
+    show(calm ? pics.length - 1 : 0); seen(box, function (v) { vis = v; if (v) next(); else clearTimeout(timer); }, '-80px 0px');
+    window.__step = function (i) { held = true; clearTimeout(timer); show(i); };
+  })();
+
   /* ---- the shelf ---- */
   (function () {
     var tabs = $('#tabs'), sheet = $('#sheet'), what = $('#what'), cats = $('#cats'), dim = $('#dim'), ring = $('#ring'), cur = 0, near = false;
@@ -151,8 +161,16 @@
 
   /* ---- the recordings ---- */
   (function () {
-    var C = [['dress', 'Dress the model', 'It names the parts, you press one button'], ['controls', 'Smart Controls', 'Wear, rust, dirt and color, right over the view'], ['masks', 'Smart masks', 'Leaks, dust and grime, stacked in one mask'], ['quick', 'Quick Mask', 'Cover the doors, paint up to their edge'], ['stamps', 'Stamps and words', 'A vent, a warning sign, your own text'], ['path', 'Paint along a curve', 'Click points on the skull, the zipper follows'], ['warp', 'Bend a decal', 'Pull the star into shape and lay it round a pipe'],
-      ['photo', 'Material from a photo', 'A picture of bricks becomes a wall'], ['nodes', 'Textures from nodes', 'Build bricks from an empty sheet'], ['mix', 'Mix two materials', 'Moss grows in the joints, not on the stones'], ['bake', 'Bake from high poly', 'The heavy model lends its detail to the light one'], ['weather', 'Weather', 'A shower over the whole truck, as a paint layer'], ['show', 'Studio', 'Backdrop, light and a turning film'], ['export', 'Export', 'Choose the engine, press one button']];
+    var C = [
+      ['dress', 'Dress the Model', 'It knows the parts, you press one button'], ['controls', 'Smart Controls', 'Color, wear and dirt, right over the view'],
+      ['faces', 'Mask from Faces', 'Click the hood, only the hood turns white'], ['masks', 'Smart masks', 'Mud climbs up from the wheels'],
+      ['decals', 'Decals', 'A number, a sign, the name on the tail'], ['weld', 'One stroke', 'A weld with color, metal and height'],
+      ['weather', 'Weather', 'A shower over the whole truck, as a paint layer'], ['colors', 'New Colors', 'Another look with every click'],
+      ['stamps', 'Stamps', 'Hatches and vents without a polygon'], ['words', 'Names and badges', 'Decals that lie on the hull like paint'],
+      ['path', 'Paint along a curve', 'Move a point, the light strip follows'], ['nodes', 'Textures from nodes', 'Move the seams of the hull plates'],
+      ['photo', 'Material from a photo', 'A picture of planks becomes the truck bed'], ['yours', 'Save your own', 'Your material joins the shelf'],
+      ['filters', 'Filters', 'Hand-painted, then inked'], ['export', 'Export', 'Choose the engine, press one button']
+    ];
     var v = $('#ui'), ol = $('#clips'), rows = [], cur = 0, vis = false, set = false;
     C.forEach(function (c, i) { var li = el('li'), b = el('button', { type: 'button', 'aria-pressed': 'false' }), bar = el('i'); b.appendChild(bar); b.appendChild(document.createTextNode(c[1])); b.appendChild(el('span', {}, c[2])); b.addEventListener('click', function () { go(i, true); }); li.appendChild(b); ol.appendChild(li); rows.push([b, bar]); });
     function play() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
@@ -162,21 +180,33 @@
     seen(v, function (s) { vis = s; if (calm) return; if (s) { if (set) play(); else go(0); } else v.pause(); }, '-60px 0px');
   })();
 
-  /* ---- film and course: YouTube as soon as release.js has the numbers, until then the files in media/ ---- */
+  /* ---- film and tutorial: YouTube as soon as release.js has the numbers, until then the files in media/ ---- */
   (function () {
-    var CH = [[3, 'Alchemy Painter'], [34, 'Install and open'], [58, 'A model in one minute'], [104, 'The workspace'], [157, 'The shelf'], [202, 'Texture sets'], [266, 'Layers'], [349, 'Smart masks'], [419, 'Smart Controls'], [489, 'The brush'], [563, 'Painting like a pro'], [635, 'Paint that falls and flows'], [693, 'Weather the model'], [715, 'Stamps, stickers and words'], [768, 'Along a curve'], [789, 'Filters'], [840, 'Your own textures'], [881, 'From photo to material'], [929, 'Mix and weather a texture'], [956, 'Detail from a high poly model'], [1013, 'Light and effects'], [1050, 'Export'], [1079, 'Good to know'], [1109, 'Now it is your turn']];
-    var names = { film: 'Alchemy Painter, the film', course: 'Alchemy Painter, the course' };
+    var CH = [[0, 'Introduction'], [33, 'Installation and workspace'], [64, 'Your first material'], [140, 'Layers and masks'], [203, 'Decals and stamps'], [247, 'Painting by hand'], [294, 'Physics brushes'], [341, 'The spaceship'], [435, 'Your own materials'], [500, 'Five useful features'], [549, 'Export and render']];
+    var names = { film: 'Alchemy Painter, the film', tutorial: 'Alchemy Painter, the tutorial' };
     function start(box, t) {
       var k = box.getAttribute('data-film'), id = REL[k], v = $('video', box);
       if (id) { box.textContent = ''; box.appendChild(el('iframe', { src: 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?rel=0&autoplay=1&start=' + Math.floor(t || 0), title: names[k], allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share', allowfullscreen: '' })); return; }
-      if (!v) { box.textContent = ''; v = el('video', { src: 'media/' + k + '.mp4', controls: '', playsinline: '', 'aria-label': names[k] }); if (k === 'course') { var tr = el('track', { kind: 'subtitles', srclang: 'en', label: 'English', src: 'media/course.vtt' }); v.appendChild(tr); } box.appendChild(v); }
+      if (!v) { box.textContent = ''; v = el('video', { src: 'media/' + k + '.mp4', controls: '', playsinline: '', 'aria-label': names[k] }); if (k === 'tutorial') { var tr = el('track', { kind: 'subtitles', srclang: 'en', label: 'English', src: 'media/tutorial.vtt' }); v.appendChild(tr); } box.appendChild(v); }
       if (t != null) { if (v.readyState) v.currentTime = t; else v.addEventListener('loadedmetadata', function () { v.currentTime = t; }, { once: true }); }
       var p = v.play(); if (p && p.catch) p.catch(function () {});
     }
     all('[data-film]').forEach(function (b) { $('button', b).addEventListener('click', function () { start(b); }); });
-    var ol = $('#chapters'), box = $('[data-film="course"]');
+    var ol = $('#chapters'), box = $('[data-film="tutorial"]');
     CH.forEach(function (c) { var li = el('li'), b = el('button', { type: 'button' }); b.appendChild(el('b', {}, Math.floor(c[0] / 60) + ':' + ('0' + c[0] % 60).slice(-2))); b.appendChild(document.createTextNode(c[1])); b.addEventListener('click', function () { all('button', ol).forEach(function (o) { o.classList.remove('now'); }); b.classList.add('now'); start(box, c[0]); }); li.appendChild(b); ol.appendChild(li); });
   })();
+
+  /* ---- scenes that move: each plays once when it comes into view, and again on the next visit ---- */
+  if (!calm) all('video[data-scene]').forEach(function (v) {
+    var here = false, late = 0;
+    function begin() { if (!v.getAttribute('src')) v.setAttribute('src', v.getAttribute('data-scene')); try { v.currentTime = 0; } catch (err) { /* nothing is loaded yet */ } var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    v.addEventListener('playing', function () { if (here) v.parentNode.classList.add('live'); });
+    seen(v, function (s) {
+      if (s === here) return;
+      here = s; clearTimeout(late);
+      if (s) late = setTimeout(begin, 350); else { v.pause(); v.parentNode.classList.remove('live'); }
+    }, '-12% 0px');
+  });
 
   /* ---- silent loops: they load near the screen and play only on it ---- */
   if (!calm) all('video[data-src]').forEach(function (v) { seen(v, function (s) { if (s) { if (!v.getAttribute('src')) v.setAttribute('src', v.getAttribute('data-src')); var p = v.play(); if (p && p.catch) p.catch(function () {}); } else if (v.getAttribute('src')) v.pause(); }, '300px 0px'); });

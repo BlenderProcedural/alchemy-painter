@@ -10,16 +10,15 @@ A static page: no build step, no trackers. The only thing it loads from elsewher
 | `embed-preview.html` | shows the page as the store will show it, and measures its height |
 | `assets/`, `media/`, `images/` | styles, scripts, films, pictures |
 
-## Put it online (GitHub Pages)
+## Where it is online
 
-1. Make a public repository named `alchemy-painter` in the account `blenderprocedural` and upload the contents of this folder to its main branch. The largest file is `media/course.mp4` (about 70 MB). The website of GitHub takes files up to 25 MB, so use GitHub Desktop or `git push`, or set the YouTube ids first and leave the two films out.
-2. In the repository open **Settings > Pages**, choose **Deploy from a branch**, `main`, `/ (root)`.
-3. After a minute the page stands at `https://blenderprocedural.github.io/alchemy-painter/`.
-4. Paste `../store/description_iframe.html` into the description of the product.
+The page stands at https://blenderprocedural.github.io/alchemy-painter/. It comes from the public repository `alchemy-painter` of the account `BlenderProcedural` (GitHub Pages, branch `main`, folder `/`). To change it, change the files there and push; a minute later the page is new. The largest file is `media/tutorial.mp4` (about 80 MB). The website of GitHub takes files up to 25 MB, so use GitHub Desktop or `git push` for the films.
+
+In the store, paste `../store/description_iframe.html` into the description of the product.
 
 ## The films
 
-`film` and `course` in `release.js` take the part of the YouTube address after `watch?v=`. While they are empty, the page plays `media/film.mp4` and `media/course.mp4`. A click on a chapter works with both.
+`film` and `tutorial` in `release.js` take the part of the YouTube address after `watch?v=`. While they are empty, the page plays `media/film.mp4` and `media/tutorial.mp4`. A click on a chapter works with both.
 
 ## If you change the page
 

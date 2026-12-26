@@ -1,0 +1,545 @@
+WEBVTT
+
+1
+00:00:00.780 --> 00:00:05.836
+Hi, and welcome! Today, we're going to learn how to use Alchemy Painter from
+
+2
+00:00:05.846 --> 00:00:09.570
+scratch. It's an add-on for painting textures right inside Blender,
+
+3
+00:00:09.580 --> 00:00:12.400
+and by the end, we'll have painted these two models.
+
+4
+00:00:14.110 --> 00:00:18.300
+This is where we start: a spaceship, and a monster truck.
+
+5
+00:00:18.310 --> 00:00:22.300
+Both of them are plain gray, without any materials or textures.
+
+6
+00:00:22.310 --> 00:00:25.460
+We'll go through it step by step: installation,
+
+7
+00:00:25.469 --> 00:00:29.500
+materials, layers, decals, and brushes. And at the end,
+
+8
+00:00:29.509 --> 00:00:32.280
+we'll export the textures, and render both models.
+
+9
+00:00:36.366 --> 00:00:41.026
+Let's start with the installation. You need Blender four point five or newer.
+
+10
+00:00:41.036 --> 00:00:44.786
+Drag the zip file into the Blender window, and click OK.
+
+11
+00:00:44.796 --> 00:00:47.016
+That's it, the add-on is installed.
+
+12
+00:00:48.636 --> 00:00:52.466
+Now click Alchemy Painter, up here, to open the workspace.
+
+13
+00:00:52.476 --> 00:00:55.986
+At the bottom is the shelf, with materials, textures,
+
+14
+00:00:55.996 --> 00:01:00.106
+brushes and stamps. The tools are on the left. And on the right,
+
+15
+00:01:00.116 --> 00:01:04.046
+you can see the layers, and below them, the settings of the selected layer.
+
+16
+00:01:07.833 --> 00:01:12.553
+Let's begin with the truck. In the shelf, find the material Painted Yellow,
+
+17
+00:01:12.563 --> 00:01:16.833
+and drag it onto the body. You don't have to unwrap anything first.
+
+18
+00:01:16.843 --> 00:01:20.983
+If the model has no UV map, Alchemy Painter creates one for you,
+
+19
+00:01:20.993 --> 00:01:22.603
+and bakes the maps it needs.
+
+20
+00:01:23.663 --> 00:01:27.313
+If we zoom in, you can see that the paint is chipped along the edges,
+
+21
+00:01:27.323 --> 00:01:31.863
+and there's dirt in the corners. The material finds those places by itself.
+
+22
+00:01:33.123 --> 00:01:37.143
+We could do the same for every other part, but there's a faster way:
+
+23
+00:01:37.153 --> 00:01:40.323
+Dress the Model. It reads the names of the parts,
+
+24
+00:01:40.333 --> 00:01:44.193
+and suggests a material for each one. Rubber for the tires,
+
+25
+00:01:44.203 --> 00:01:48.213
+dusty glass, burnt metal for the exhaust. Click Dress,
+
+26
+00:01:48.223 --> 00:01:51.413
+and they're all done. I'm leaving out the truck bed for now,
+
+27
+00:01:51.423 --> 00:01:52.603
+because we'll need it later.
+
+28
+00:01:53.663 --> 00:01:58.633
+Now let's change the color. This card shows the Smart Controls of the material.
+
+29
+00:01:58.643 --> 00:02:02.993
+Click the color, and choose an orange. Then try the Wear slider:
+
+30
+00:02:03.003 --> 00:02:05.813
+the higher it is, the more the paint is chipped.
+
+31
+00:02:05.823 --> 00:02:08.543
+One slider changes several layers at once.
+
+32
+00:02:09.603 --> 00:02:12.913
+Here's a shortcut you'll use a lot: hold Shift,
+
+33
+00:02:12.923 --> 00:02:16.303
+and drag with the right mouse button. That turns the light,
+
+34
+00:02:16.313 --> 00:02:18.983
+so you can see scratches and gloss much better.
+
+35
+00:02:23.066 --> 00:02:26.586
+So, what is this material made of? On the right,
+
+36
+00:02:26.596 --> 00:02:30.286
+you can see its layers: steel at the bottom, then rust,
+
+37
+00:02:30.296 --> 00:02:36.206
+primer and paint, and dirt on top. You can hide or change each of them, at any time.
+
+38
+00:02:37.266 --> 00:02:41.286
+Let's say we want a white hood. Click Fill to add a new layer,
+
+39
+00:02:41.296 --> 00:02:44.946
+and set it to white. At first, it covers the whole body,
+
+40
+00:02:44.956 --> 00:02:49.716
+so it needs a mask. Choose Mask from Faces, point at the hood,
+
+41
+00:02:49.726 --> 00:02:52.756
+and press L. Now only the hood is white.
+
+42
+00:02:53.816 --> 00:02:58.576
+It still looks too clean, because the new layer lies on top of the worn paint.
+
+43
+00:02:58.586 --> 00:03:00.696
+So we drag it into the paint group,
+
+44
+00:03:00.706 --> 00:03:03.506
+and it gets the same chips and scratches as the orange.
+
+45
+00:03:04.866 --> 00:03:08.936
+Next, let's add some mud. Take the texture Forest Soil,
+
+46
+00:03:08.946 --> 00:03:14.324
+and give it the smart mask Ground Splash. Now the mud stays on the lower part of the
+
+47
+00:03:14.334 --> 00:03:20.206
+truck. Amount sets how much there is. Contrast makes the edges softer or harder.
+
+48
+00:03:20.216 --> 00:03:22.236
+And Seed gives you a different pattern.
+
+49
+00:03:26.000 --> 00:03:30.259
+Now we'll add some decals. Click Decal, and choose a picture.
+
+50
+00:03:30.270 --> 00:03:33.859
+It follows your mouse, and you change its size with the mouse wheel.
+
+51
+00:03:33.870 --> 00:03:37.939
+Click, and it's on the door. We'll do the same with a logo on the hood,
+
+52
+00:03:37.949 --> 00:03:39.409
+and the name on the tailgate.
+
+53
+00:03:40.830 --> 00:03:44.540
+This model has no headlights, so we'll add them with stamps.
+
+54
+00:03:44.550 --> 00:03:47.660
+Pick a lamp in the shelf, and drag it to where you want it.
+
+55
+00:03:47.670 --> 00:03:52.220
+A stamp has height, metal and gloss, so it looks like a real part,
+
+56
+00:03:52.230 --> 00:03:53.700
+but the mesh doesn't change.
+
+57
+00:03:55.069 --> 00:03:58.659
+If you hold Shift, you can place several, one after the other,
+
+58
+00:03:58.670 --> 00:04:02.219
+like these bolts on the fender. Then we add two latches,
+
+59
+00:04:02.229 --> 00:04:06.330
+a fuel cap, and a number plate. And here, you can type your own text.
+
+60
+00:04:10.500 --> 00:04:14.919
+Now let's paint something by hand. This brush is called Fresh Weld.
+
+61
+00:04:14.930 --> 00:04:19.199
+Draw a line, and you'll see that one stroke paints everything together:
+
+62
+00:04:19.209 --> 00:04:21.589
+color, metal, roughness, and height.
+
+63
+00:04:22.810 --> 00:04:26.639
+For a straight line, click, hold Shift, and click again.
+
+64
+00:04:26.649 --> 00:04:29.579
+To paint both sides at once, turn on Symmetry.
+
+65
+00:04:32.139 --> 00:04:36.669
+A right click brings the brush, the color and the size right to your mouse.
+
+66
+00:04:36.680 --> 00:04:41.509
+Hold Control to erase. And Control Z takes back one stroke at a time.
+
+67
+00:04:42.589 --> 00:04:46.420
+Let's add a few small details: scratches around the door handle,
+
+68
+00:04:46.430 --> 00:04:49.459
+some grease at the fuel cap, and tape on the bumper.
+
+69
+00:04:49.469 --> 00:04:53.379
+Details like these make a model look used, and more realistic.
+
+70
+00:04:57.466 --> 00:05:02.206
+Alchemy Painter also has physics brushes. They throw particles at the model,
+
+71
+00:05:02.216 --> 00:05:06.696
+like sparks, sand or snow, and these react to gravity and wind.
+
+72
+00:05:08.596 --> 00:05:12.746
+Let's try Mud Throw. Point at the fender, and hold the mouse button.
+
+73
+00:05:12.756 --> 00:05:16.206
+The mud splashes, sticks to the surface, and runs down.
+
+74
+00:05:17.566 --> 00:05:21.316
+Heavy Rain works the same way. The drops run over the hood,
+
+75
+00:05:21.326 --> 00:05:25.406
+join together, and drip off the edge. When you let go, they dry.
+
+76
+00:05:27.166 --> 00:05:30.506
+If you don't want to do this by hand, open Weather the Model,
+
+77
+00:05:30.516 --> 00:05:34.226
+choose Rain, and click Start. It covers the whole model,
+
+78
+00:05:34.236 --> 00:05:37.626
+and puts the result on a new layer, so you can still change it.
+
+79
+00:05:37.636 --> 00:05:39.986
+And that's it, the truck is finished.
+
+80
+00:05:44.466 --> 00:05:47.966
+Let's move on to the spaceship. We start the same way:
+
+81
+00:05:47.976 --> 00:05:51.406
+take Clean Hull, and drag it onto the hull, the body,
+
+82
+00:05:51.416 --> 00:05:55.206
+and the wings. Then adjust the second color and the scale,
+
+83
+00:05:55.216 --> 00:05:57.296
+until the panels have the right size.
+
+84
+00:05:58.596 --> 00:06:02.126
+For the orange stripes, we use decals again. They're simple,
+
+85
+00:06:02.136 --> 00:06:05.206
+flat pictures, projected onto the wings from above,
+
+86
+00:06:05.216 --> 00:06:06.996
+so they follow the shape of the ship.
+
+87
+00:06:08.156 --> 00:06:12.076
+Then we add details with stamps: hatches, vents,
+
+88
+00:06:12.086 --> 00:06:16.846
+handles, and a fuel cap. A small tip: don't spread them evenly.
+
+89
+00:06:16.856 --> 00:06:20.306
+Group them where they make sense, near the engine or the cockpit,
+
+90
+00:06:20.316 --> 00:06:21.896
+and leave other areas empty.
+
+91
+00:06:23.076 --> 00:06:27.146
+For long lines, like welds or cables, there's the path tool.
+
+92
+00:06:27.156 --> 00:06:30.786
+Press eight, and click a few points. You can move a point later,
+
+93
+00:06:30.796 --> 00:06:33.916
+and the line is painted again. And with a different brush,
+
+94
+00:06:33.926 --> 00:06:36.126
+the same line becomes a strip of light.
+
+95
+00:06:37.486 --> 00:06:41.196
+Next comes the text: a name, a registration number,
+
+96
+00:06:41.206 --> 00:06:45.886
+some warnings, and a badge. Real aircraft are full of small labels like these,
+
+97
+00:06:45.896 --> 00:06:47.846
+and they make the ship look bigger.
+
+98
+00:06:49.006 --> 00:06:53.086
+Now let's make it look used. I've added ten layers here:
+
+99
+00:06:53.096 --> 00:06:58.576
+worn edges, streaks, stains, and hand marks. Keep each of them subtle.
+
+100
+00:06:58.586 --> 00:07:02.796
+You hardly notice a single one, but together, they make a big difference.
+
+101
+00:07:03.966 --> 00:07:07.786
+The physics brushes work here, too. Sparks bounce off the metal,
+
+102
+00:07:07.796 --> 00:07:11.666
+and leave burn marks. And coolant runs down from a seam.
+
+103
+00:07:11.676 --> 00:07:13.806
+Now the spaceship is finished as well.
+
+104
+00:07:18.866 --> 00:07:21.536
+What if you need something that isn't on the shelf?
+
+105
+00:07:21.546 --> 00:07:26.136
+Then you can make it yourself. Every texture is built from nodes.
+
+106
+00:07:26.146 --> 00:07:30.496
+Click Edit, change a value, and you see the result on the model right away.
+
+107
+00:07:32.166 --> 00:07:36.806
+You can also make a material from a photo. Remember the truck bed we left out?
+
+108
+00:07:36.816 --> 00:07:40.406
+Take a photo of some wooden planks, and drag it onto the model.
+
+109
+00:07:40.416 --> 00:07:43.256
+Alchemy Painter removes the light and the shadows,
+
+110
+00:07:43.266 --> 00:07:47.606
+works out height, normals and roughness, and makes it seamless.
+
+111
+00:07:47.616 --> 00:07:49.956
+All of this happens on your own computer.
+
+112
+00:07:51.016 --> 00:07:56.366
+If you like the result, click Save to Library. Then you can use it in every project.
+
+113
+00:07:57.636 --> 00:08:02.487
+You can save your own smart materials, too. This is the orange paint we made for the
+
+114
+00:08:02.497 --> 00:08:06.786
+truck. Click Add Yours in the shelf, choose Save This Material,
+
+115
+00:08:06.796 --> 00:08:11.596
+and give it a name. Now it's on your shelf, with all its layers and sliders,
+
+116
+00:08:11.606 --> 00:08:15.096
+and you can drag it onto any other model. In the same menu,
+
+117
+00:08:15.106 --> 00:08:19.426
+you can also add photos, files, and your normal Blender materials.
+
+118
+00:08:23.600 --> 00:08:27.700
+Before we finish, here are five more features that are good to know.
+
+119
+00:08:27.710 --> 00:08:32.940
+Number one: masking tape. Press Y, cover the area you want to protect,
+
+120
+00:08:32.950 --> 00:08:34.320
+and paint right over it.
+
+121
+00:08:38.279 --> 00:08:42.509
+Number two: Swap. It replaces a material with another one,
+
+122
+00:08:42.519 --> 00:08:45.350
+and keeps your wear, your dirt, and your masks.
+
+123
+00:08:46.529 --> 00:08:51.129
+Number three: New Colors. Every click gives you a new combination.
+
+124
+00:08:52.289 --> 00:08:56.200
+Number four: filters. With Hand-Painted and Ink Lines,
+
+125
+00:08:56.209 --> 00:08:58.409
+the truck looks like a drawing from a comic.
+
+126
+00:08:59.779 --> 00:09:05.018
+And number five: Picture of the Model. It builds a small photo studio around your
+
+127
+00:09:05.027 --> 00:09:08.409
+model, and takes a picture. Your scene stays as it was.
+
+128
+00:09:12.299 --> 00:09:16.080
+So, both models are finished. If you need them for a game,
+
+129
+00:09:16.089 --> 00:09:20.320
+open Export, choose your engine, and click Export Textures.
+
+130
+00:09:20.329 --> 00:09:23.649
+The files get the names and the format that your engine expects.
+
+131
+00:09:24.909 --> 00:09:29.779
+In Blender, you don't have to export anything. These are normal Blender materials.
+
+132
+00:09:29.789 --> 00:09:34.190
+So I put both models into a hangar, added a few lights, and pressed render.
+
+133
+00:09:38.709 --> 00:09:41.120
+Here's the before, and the after.
+
+134
+00:09:44.999 --> 00:09:49.422
+And that's it for this tutorial. Now you know the most important tools in Alchemy
+
+135
+00:09:49.432 --> 00:09:52.859
+Painter, so go ahead, and try them on your own models.
+
+136
+00:09:52.869 --> 00:09:54.599
+Thanks for watching, and have fun!
