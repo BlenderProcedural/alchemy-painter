@@ -1,8 +1,7 @@
-// The version this page describes, and the two films. Change these values when you publish a new version.
-// film and tutorial: the part after "watch?v=" of the YouTube address. While they are empty, the page plays media/film.mp4 and media/tutorial.mp4.
+// The version this page and the documentation describe, and the two films (the part after "watch?v=" of the YouTube address).
 window.ALCHEMY_RELEASE = {
   version: "1.0.0",
   size: "17 MB",
-  film: "",
-  tutorial: ""
+  film: "2SvJ9uB_zVw",
+  tutorial: "HVyLVj2p3sc"
 };

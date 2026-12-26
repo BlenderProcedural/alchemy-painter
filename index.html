@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Alchemy Painter: layer painting and node textures for Blender</title>
 <meta name="description" content="Paint whole materials onto your model, stack them in layers with smart masks, and build tileable textures from nodes. 294 materials and 254 brushes, inside Blender.">
-<meta name="theme-color" content="#101214">
 <meta property="og:title" content="Alchemy Painter for Blender">
 <meta property="og:type" content="website">
 <meta property="og:description" content="Drop a material on your model and it knows where the paint would chip. Then paint on by hand.">
@@ -13,8 +12,7 @@
 <link rel="icon" href="images/icon.png">
 <script>
 // The page is laid out 832 px wide, the store's column, and zoomed to the frame, so its height is a fixed multiple
-// of its width and the iframe's aspect-ratio always fits. On its own address it grows to 1248 px and the big
-// pictures run from edge to edge; phones get one column.
+// of its width and the iframe's aspect-ratio always fits. On its own address it grows to 1248 px; phones get one column.
 (function () {
   var h = document.documentElement, framed = window.self !== window.top || /[?&]embed=1/.test(location.search);
   if (framed) h.classList.add('framed');
@@ -22,306 +20,275 @@
   function fit() {
     var w = window.innerWidth, narrow = !framed && w < 700;
     h.classList.toggle('narrow', narrow);
-    h.classList.toggle('wide', !framed && w > 1100);
+    h.classList.toggle('wide', !framed && w > 1280);
     h.style.zoom = narrow ? 1 : (framed ? w / 832 : Math.min((w - 16) / 832, 1.5)).toFixed(4);
   }
   fit();
   window.addEventListener('resize', fit);
 })();
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,300..800&amp;display=swap">
-<link rel="stylesheet" href="assets/style.css?v=6">
-<script src="release.js?v=6"></script>
+<link rel="preload" href="fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=7">
+<script src="release.js?v=7"></script>
 </head>
 <body>
 
-<header class="hero">
-  <div class="bleed open"><img src="media/s_hero.webp" width="1920" height="873" fetchpriority="high" alt="An orange monster truck with a white hood, painted teeth and mud on its wheels in a dark hangar. Behind it floats a spaceship in the same orange and white, and a planet fills the open gate"><video class="scene" data-scene="media/v_hero.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
-  <div class="w">
-    <h1>Alchemy Painter</h1>
-    <div>
-      <p>Layer painting and node textures, inside Blender.</p>
-      <p class="go"><a class="play" href="#film">Watch the film, 1:04</a><a href="docs.html">Documentation</a></p>
-    </div>
+<header class="f grey cover">
+  <h1 class="sr">Alchemy Painter</h1>
+  <div class="m">
+    <video data-src="media/cover.mp4?v=7" poster="media/cover.jpg?v=7" width="832" height="940" muted loop playsinline preload="none" aria-label="An orange monster truck with a white hood, painted teeth and muddy tires turns in front of the words Alchemy Painter"></video>
+    <p class="line">Paint whole materials onto your model in Blender. Stack them, wear them down, paint on by&nbsp;hand.</p>
+    <p class="foot small">Version <span data-release="version">1.0.0</span><br>Blender 4.5 to 5.3</p>
   </div>
 </header>
 
-<section class="w say">
-  <h2>Drop a material on your model and it knows where the paint would chip.</h2>
-  <div class="cols">
-    <p>Alchemy Painter measures the model first: its edges, its gaps, which side faces up. Materials wear, rust and gather dust by those measurements. Then you go on by hand, and every stroke puts down color, metal, gloss and relief at once.</p>
-    <p>All of it stays in layers. Turn down the rust next week and the sticker above it is still there. When you are done, export the textures for your game engine or leave them in an ordinary Blender material.</p>
-  </div>
-  <dl class="facts">
-    <div><dt>Blender</dt><dd>4.5 to 5.3</dd></div>
-    <div><dt>Tested on</dt><dd>Windows with an NVIDIA card</dd></div>
-    <div><dt>Graphics memory</dt><dd>8 GB or more recommended</dd></div>
-    <div><dt>Install</dt><dd>One zip, <span data-release="size">17 MB</span>, works offline</dd></div>
-    <div><dt>License</dt><dd>GPL-3.0-or-later</dd></div>
-  </dl>
-</section>
-
-<section class="bleed" id="film" aria-label="The film">
-  <div class="film" data-film="film"><button type="button" style="background-image:url(media/film.webp)"><span>Watch the film</span></button></div>
-</section>
-
-<section id="compare-section">
-  <div class="w head">
-    <h2>Same models, same light.</h2>
-    <p>Drag the line across. Nothing is added to the models but textures: paint, rust, mud, numbers, hatches and scratches all come out of Alchemy Painter.</p>
-  </div>
-  <div class="bleed compare" id="compare">
-    <img src="media/s_painted.webp" loading="lazy" width="1920" height="1080" alt="A painted spaceship and a painted monster truck in a hangar, seen from above">
-    <img class="before" src="media/s_gray.webp" loading="lazy" width="1920" height="1080" alt="The same ship and the same truck in plain gray, without materials">
-    <input type="range" min="0" max="100" value="45" aria-label="Before and after">
-    <i aria-hidden="true"></i>
-    <span class="tag l" aria-hidden="true">Mesh</span><span class="tag r" aria-hidden="true">Painted</span>
-  </div>
-</section>
-
-<section id="layers">
-  <div class="w head">
-    <h2>One project, step by step.</h2>
-    <p>The same camera from the gray model to the last scratch. Click a step. The orange, the mud and the number stay layers of their own, so every step can still be changed at the end.</p>
-  </div>
-  <figure class="bleed steps">
-    <div class="stack" id="stack">
-      <img src="media/p_0.webp" loading="lazy" width="1920" height="873" alt="The truck and the ship in plain gray">
-      <img src="media/p_1.webp" loading="lazy" width="1920" height="873" alt="The truck in worn orange paint, with tires, chrome and glass">
-      <img src="media/p_2.webp" loading="lazy" width="1920" height="873" alt="The hood is white now and mud climbs up from the wheels">
-      <img src="media/p_3.webp" loading="lazy" width="1920" height="873" alt="The number 07, lamps, bolts and latches are on the truck">
-      <img src="media/p_4.webp" loading="lazy" width="1920" height="873" alt="A weld, scratches, grease and warning tape are painted on">
-      <img src="media/p_5.webp" loading="lazy" width="1920" height="873" alt="Thrown mud and rain streaks cover the truck">
-      <img src="media/p_6.webp" loading="lazy" width="1920" height="873" alt="The ship is painted too, white with orange bands and years of wear">
-    </div>
-    <figcaption><ol id="steps">
-      <li><button type="button"><b>Model</b>No material yet</button></li>
-      <li><button type="button"><b>Materials</b>One drag for each part</button></li>
-      <li><button type="button"><b>Masks</b>White hood, mud from below</button></li>
-      <li><button type="button"><b>Stamps</b>Number, lamps, latches</button></li>
-      <li><button type="button"><b>Brushes</b>Weld, scratches, tape</button></li>
-      <li><button type="button"><b>Physics</b>Thrown mud, then rain</button></li>
-      <li><button type="button"><b>The ship</b>Every tool once more</button></li>
-    </ol></figcaption>
-  </figure>
-</section>
-
-<section class="rec" id="recordings">
-  <div class="w head">
-    <h2>See how it works.</h2>
-    <p>Sixteen short recordings from Blender 5.3, made while the truck and the ship were painted. Pauses are cut out, so take them for what happens and not for how long it takes.</p>
-  </div>
-  <div class="m view"><video id="ui" width="832" height="455" muted playsinline preload="none" poster="media/ui_dress.webp" aria-label="A recording of the add-on in Blender"></video></div>
-  <div class="m"><ol id="clips"></ol></div>
-</section>
-
-<section id="masks">
-  <figure class="bleed"><img src="media/s_teeth.webp" loading="lazy" width="1920" height="873" alt="The painted teeth of the truck from close up: chipped enamel, rust in the gaps, dried mud below"><video class="scene" data-scene="media/v_teeth.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></figure>
-  <div class="w head">
-    <h2>Wear follows the shape.</h2>
-    <p>48 smart masks read what was measured on the model: bright metal on the rim, grime around the rivets, dust on whatever faces up. A mask can also read another layer, so dirt gathers in everything you carve. More rust is one slider.</p>
-  </div>
-  <div class="four">
-    <figure><video data-src="media/m_corner.mp4" poster="media/m_corner.webp" width="416" height="416" muted loop playsinline preload="none" aria-label="A light moves across chipped yellow paint"></video><figcaption>Chipped at the edges, rust below</figcaption></figure>
-    <figure><video data-src="media/m_exhaust.mp4" poster="media/m_exhaust.webp" width="416" height="416" muted loop playsinline preload="none" aria-label="A light moves across an exhaust pipe with heat colors"></video><figcaption>Heat colors in brushed steel</figcaption></figure>
-    <figure><video data-src="media/m_teeth.mp4" poster="media/m_teeth.webp" width="416" height="416" muted loop playsinline preload="none" aria-label="A light moves across the white teeth on the grille"></video><figcaption>Chipped enamel on the grille</figcaption></figure>
-    <figure><video data-src="media/m_tire.mp4" poster="media/m_tire.webp" width="416" height="416" muted loop playsinline preload="none" aria-label="A light moves across a muddy tire"></video><figcaption>Dry mud between the lugs</figcaption></figure>
-  </div>
-</section>
-
-<section class="try" id="try">
-  <div class="w head">
-    <h2>Try a brush.</h2>
-    <p>Pick a material and drag it across the truck. Or put on a whole outfit: Dress finds the tires, the glass and the metal and gives each its own material, in seven styles. These are finished renders, revealed by your stroke.</p>
-  </div>
-  <div class="stage">
-    <div class="truck">
-      <img id="clay" src="media/truck_clay.webp" width="832" height="760" alt="An unpainted gray monster truck">
-      <canvas id="paint" width="1664" height="1520" role="img" aria-label="The truck takes the material that the brush paints on it"></canvas>
-      <div class="hand" id="hand" aria-hidden="true"><i></i></div>
-    </div>
-  </div>
-  <div class="w tray">
-    <p><span>On the truck: <b id="on">nothing yet</b></span><span>On the brush: <b id="next">Used</b></span></p>
-    <ul id="swatches" aria-label="Materials for the truck"></ul>
-    <ul id="styles" aria-label="Styles for the whole truck"></ul>
-  </div>
-</section>
-
-<section id="gravity">
-  <div class="w head">
-    <h2>Brushes that obey gravity.</h2>
-    <p>Hold the button and the brush throws. What it throws falls on the real shape of the model, slides, bounces and leaves its mark in the paint layer. Gravity, wind and bounce are sliders.</p>
-  </div>
-  <div class="four below">
-    <figure><video data-src="media/b_rain.mp4" poster="media/b_rain.webp" width="416" height="416" muted loop playsinline preload="none" aria-label="Rain falls on the white hood of a truck and runs off"></video><figcaption><b>Rain</b>Hits the hood and runs down wherever the metal leads it.</figcaption></figure>
-    <figure><video data-src="media/b_sand.mp4" poster="media/b_sand.webp" width="416" height="416" muted loop playsinline preload="none" aria-label="Sand is poured on the roof and the hood of a truck"></video><figcaption><b>Sand</b>Poured from above. It settles on whatever faces the sky.</figcaption></figure>
-    <figure><video data-src="media/b_sparks.mp4" poster="media/b_sparks.webp" width="416" height="416" muted loop playsinline preload="none" aria-label="Sparks spray over the deck of a spaceship"></video><figcaption><b>Sparks</b>Spray in arcs across the deck and burn the paint where they land.</figcaption></figure>
-    <figure><video data-src="media/b_drips.mp4" poster="media/b_drips.webp" width="416" height="416" muted loop playsinline preload="none" aria-label="Green coolant creeps down the hull of a spaceship"></video><figcaption><b>Drips</b>Thick coolant creeps down the hull and gathers in drops.</figcaption></figure>
-  </div>
-</section>
-
-<section id="weather">
-  <figure class="bleed"><img src="media/s_truck.webp" loading="lazy" width="1920" height="873" alt="The muddy truck from the front, between the lights of the hangar"><video class="scene" data-scene="media/v_truck.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></figure>
-  <div class="w head">
-    <h2>Weather for the whole model.</h2>
-    <p>Choose rain, dust, snow or splashes, set the direction and press Start. Thousands of particles run over every part and leave a new layer, or a mask for one you have.</p>
-  </div>
-</section>
-
-<section id="ship">
-  <figure class="bleed"><img src="media/s_ship.webp" loading="lazy" width="1920" height="873" alt="The finished spaceship in front of a planet, white with orange bands, worn and full of small signs"><video class="scene" data-scene="media/v_ship.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></figure>
-  <div class="w head">
-    <h2>Then the spaceship.</h2>
-    <p>One smart material makes the hull: plates, seams and wear. The orange bands are decals, projected onto the wings. The round hatch, the vents and the handles are stamps with height, painted into the texture. The mesh does not gain a single polygon.</p>
-  </div>
-</section>
-
-<section id="words">
-  <figure class="bleed"><img src="media/s_deck.webp" loading="lazy" width="1920" height="873" alt="The deck of the ship from close up: the name Nephilim, a round hatch, a mission badge, a rescue arrow and fine scratches over all of it"><video class="scene" data-scene="media/v_deck.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></figure>
-  <div class="w head">
-    <h2>Every sign stays a layer.</h2>
-    <p>Drop in a picture, or type the words and use any font file you have. It lies on the hull like paint. Move it, swap it or type over it next week, and the scratches on top of it keep their places.</p>
-  </div>
-</section>
-
-<section class="shelf" id="shelf">
-  <div class="w head">
-    <h2>294 materials, and room for yours.</h2>
-    <p>Everything stands on one shelf below your model. Point at a picture here to read its name, or click a word above the pictures to light up one group.</p>
-  </div>
+<section class="f grey say">
   <div class="w">
-    <div class="tabs" role="tablist" id="tabs"></div>
-    <div class="about"><p id="about"></p><p class="what" id="what" aria-live="polite"></p></div>
-    <div class="cats" id="cats"></div>
-  </div>
-  <div class="m wall"><div class="sheet" id="sheet"><svg id="dim" aria-hidden="true"></svg><div class="ring" id="ring"></div></div></div>
-</section>
-
-<section id="yours">
-  <div class="w head">
-    <h2>Make your own smart materials.</h2>
-    <p>Move the sliders until the paint is yours, click Add Yours, the first field of the shelf, choose Save This Material and type a name. From now on it stands beside the others, in every file. Here the paint of the truck goes onto the wings of the ship.</p>
-  </div>
-  <div class="m view"><video data-src="media/ui_own.mp4" poster="media/ui_own.webp" width="832" height="455" muted loop playsinline preload="none" aria-label="A recording: the paint of the truck is saved on the shelf under a name of its own and then dropped on the wings of the spaceship"></video></div>
-  <ul class="w ways">
-    <li><b>Save This Material</b>The layers on your model, with all their sliders.</li>
-    <li><b>From a Photo</b>A picture of a wall or a floor becomes a material that repeats.</li>
-    <li><b>From Blender Materials</b>The ones you already have, now with sliders for wear and dirt.</li>
-    <li><b>Import Files or a Pack</b>Downloaded textures, brushes and logos, or a pack from a friend.</li>
-  </ul>
-</section>
-
-<section id="nodes">
-  <figure class="bleed"><img src="media/s_nose.webp" loading="lazy" width="1920" height="873" alt="The dark nose of the ship from close up, scratched down to the metal, with plates and seams behind it"><video class="scene" data-scene="media/v_nose.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></figure>
-  <div class="w head">
-    <h2>Hull plates, built from nodes.</h2>
-    <p>The plates of the ship are a graph. Open it, move the seams, add rivets, and the ship follows. The shelf holds 211 such textures that repeat without a visible seam, and the editor has 83 nodes for your own.</p>
+    <p class="big">Every scratch, sticker and splash of mud on this page lies in a layer you can still change, inside Blender.</p>
+    <div class="cols">
+      <div>
+        <p>Alchemy Painter measures the model first: its edges, its gaps, which side faces up. Drop a material on a part, and it chips, rusts and gathers dust where a real one would.</p>
+        <p style="margin-top:14px">Then you go on by hand. One stroke puts down color, metal, gloss and relief at once, and all of it stays in layers. Turn down the rust next week, and the sticker above it is still there.</p>
+        <p class="go"><a href="#materials">The materials</a><a href="docs.html">Documentation</a></p>
+      </div>
+      <dl class="facts">
+        <div><dt>Blender</dt><dd>4.5 to 5.3</dd></div>
+        <div><dt>System</dt><dd>Tested on Windows</dd></div>
+        <div><dt>Card</dt><dd>Tested with an NVIDIA card. 8 GB or more recommended</dd></div>
+        <div><dt>Install</dt><dd>One zip, <span data-release="size">17 MB</span>. Works offline</dd></div>
+        <div><dt>License</dt><dd>GPL-3.0-or-later</dd></div>
+      </dl>
+    </div>
   </div>
 </section>
 
-<section class="photo" id="photo">
-  <div class="w head">
-    <h2>Or start from a photo.</h2>
-    <p>Drop in a picture of a wall. It is straightened, freed of its light and shadow and made to repeat. Height, normal and roughness are worked out from it on your own computer, by measuring the picture. No neural network, no upload.</p>
+<section class="f dark" id="film" aria-label="The film">
+  <div class="m film">
+    <iframe src="https://www.youtube-nocookie.com/embed/2SvJ9uB_zVw?rel=0" title="The Alchemy Painter film, 1:04" width="832" height="468" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
   </div>
+</section>
+
+<section class="f orange table" id="table">
+  <div class="w">
+    <div class="pick" role="tablist" aria-label="Steps of the project"><button type="button" role="tab" data-h="Two gray models." data-a="No material yet" data-b="The truck and the ship before the first click. Camera and light stay the same until the last step.">Model</button><button type="button" role="tab" data-h="One drag for each part." data-a="Worn orange paint, tires, chrome, glass" data-b="Every material comes from the shelf and was dropped on its part. It reads the shape, so the paint is chipped at the edges from the start.">Materials</button><button type="button" role="tab" data-h="White hood, mud from below." data-a="A mask decides where a layer shows" data-b="One mask holds the faces of the hood. The other one knows which way is up, so the mud climbs from the wheels.">Masks</button><button type="button" role="tab" data-h="A number, lamps, latches." data-a="Finished details, one click each" data-b="A stamp brings color, metal and relief. The mesh does not gain a single polygon.">Stamps</button><button type="button" role="tab" data-h="Then by hand." data-a="A weld, scratches, grease, warning tape" data-b="One stroke paints every channel at once, across UV seams and from part to part.">Brushes</button><button type="button" role="tab" data-h="Thrown mud, then rain." data-a="Paint that falls, hits and runs down" data-b="The brush threw the mud, a shower over the whole truck left the streaks. Both are layers of their own.">Physics</button><button type="button" role="tab" data-h="Every tool once more." data-a="White hull, orange bands, years of wear" data-b="The same shelf and the same brushes on a second model. Every step before this one can still be changed.">The ship</button></div>
+    <h2>Two gray models.</h2>
+    <div class="steps" id="steps"><img src="media/p_0.webp?v=7" loading="lazy" width="1920" height="873" alt="The truck and the ship in plain gray"><img src="media/p_1.webp?v=7" loading="lazy" width="1920" height="873" alt="The truck in worn orange paint, with tires, chrome and glass"><img src="media/p_2.webp?v=7" loading="lazy" width="1920" height="873" alt="The hood is white now and mud climbs up from the wheels"><img src="media/p_3.webp?v=7" loading="lazy" width="1920" height="873" alt="The number 07, lamps, bolts and latches are on the truck"><img src="media/p_4.webp?v=7" loading="lazy" width="1920" height="873" alt="A weld, scratches, grease and warning tape are painted on"><img src="media/p_5.webp?v=7" loading="lazy" width="1920" height="873" alt="Thrown mud and rain streaks cover the truck"><img src="media/p_6.webp?v=7" loading="lazy" width="1920" height="873" alt="The ship is painted too, white with orange bands and years of wear"></div>
+    <div class="read" aria-live="off"><p>No material yet</p><p class="small">The truck and the ship before the first click. Camera and light stay the same until the last step.</p></div>
+  </div>
+</section>
+
+<section class="f dark make">
+  <div class="m"><video data-src="media/make.mp4?v=7" poster="media/make.jpg?v=7" width="832" height="468" muted loop playsinline preload="none" aria-label="A material is dropped on a truck, layers are added, a brush paints on" id="make"></video></div>
+  <div class="w">
+    <div class="three" id="words">
+      <div class="is"><i></i><h3>Drop</h3><p>Drag a material from the shelf onto a part. It arrives worn, with chips on the edges and dirt in the gaps.</p></div>
+      <div><i></i><h3>Layer</h3><p>Mud over paint, a number over the mud. Smart masks put each layer where it belongs, and its sliders stay.</p></div>
+      <div><i></i><h3>Paint</h3><p>Then by hand: welds, tape, scratches, leaks. A brush can carry a whole material, relief included.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="f sky coat">
   <div class="m">
-    <div class="heads"><span>Picture</span><span>Color</span><span>Height</span><span>Normal</span><span>Roughness</span></div>
-    <img src="media/photo.webp" loading="lazy" width="832" height="666" alt="Four rows: brick, stone paving, parquet and bark. Each picture is followed by its color, height, normal and roughness map">
-    <p class="small">The four pictures are renderings, made as a test.</p>
+    <video data-src="media/paper_ship.mp4?v=7" poster="media/paper_ship.jpg?v=7" width="832" height="590" muted loop playsinline preload="none" aria-label="A white spaceship with orange bands, worn and full of small signs, turns on blue paper"></video>
+    <div class="over">
+      <h2>It wears where a real one would.</h2>
+      <p>48 smart masks read what was measured on the model: bright metal on the rims, grime in the gaps, dust on whatever faces up. More rust is one slider.</p>
+      <p class="small">This hull is one smart material. The orange bands are decals, the hatches and vents are stamps with real height in the texture.</p>
+    </div>
   </div>
 </section>
 
-<section class="w" id="inside">
-  <h2>What you get to work with.</h2>
-  <div class="lists">
-    <div><h3>Paint</h3><ul>
-      <li>One stroke for color, metal, roughness, height and glow, across UV seams and from part to part</li>
-      <li>Erase, fill, project, smudge, clone, blur and eyedropper</li>
-      <li>Pen pressure, jitter, scatter, lazy mouse, mirror and radial symmetry</li>
-      <li>Curves that stay editable: move a point and the zipper, weld or cable is painted again</li>
-      <li>Quick Mask covers a door with one click, so you can paint up to its edge</li>
-      <li>In the 3D view or on the flat texture</li>
-    </ul></div>
-    <div><h3>Stack</h3><ul>
-      <li>Layers and groups with blend modes, opacity per channel and several masks each</li>
-      <li>48 smart masks, and masks that read other layers</li>
-      <li>33 filters that stay live, from water drops to ink lines</li>
-      <li>Decals that bend round a pipe, words you type, your logo as an SVG file</li>
-      <li>Round Edges softens hard corners in the texture and leaves the mesh alone</li>
-      <li>The model changed? Reload it and the paint moves along</li>
-    </ul></div>
-    <div><h3>Build</h3><ul>
-      <li>A node editor with 83 nodes for textures that repeat, live on the model</li>
-      <li>Mix two materials by their height</li>
-      <li>Water, snow, dust and cracks over any texture</li>
-      <li>Save your own smart materials on the shelf, with their own sliders, and share them as one pack file</li>
-    </ul></div>
-    <div><h3>Finish</h3><ul>
-      <li>Bakes what it needs by itself, also from a high poly model with cage and matching names</li>
-      <li>15 export presets, for Unreal Engine, Unity, Godot, glTF and others, or your own packing</li>
-      <li>Up to 8K, UDIM tiles, PNG, TGA, EXR, and PSD with layers</li>
-      <li>A studio with light and backdrop, a turning film, a sheet of all textures, the wireframe</li>
-    </ul></div>
+<section class="f dark" aria-label="Close-ups">
+  <div class="four">
+    <figure><video data-src="media/m_teeth.mp4?v=7" poster="media/m_teeth.webp?v=7" width="416" height="416" muted loop playsinline preload="none" aria-label="A light moves across the white teeth on the grille"></video><figcaption>Chipped enamel, rust in the gaps</figcaption></figure>
+    <figure><video data-src="media/m_corner.mp4?v=7" poster="media/m_corner.webp?v=7" width="416" height="416" muted loop playsinline preload="none" aria-label="A light moves across chipped yellow paint"></video><figcaption>Paint, primer, bare metal</figcaption></figure>
+    <figure><video data-src="media/m_exhaust.mp4?v=7" poster="media/m_exhaust.webp?v=7" width="416" height="416" muted loop playsinline preload="none" aria-label="A light moves across an exhaust pipe with heat colors"></video><figcaption>Heat colors in brushed steel</figcaption></figure>
+    <figure><video data-src="media/m_tire.mp4?v=7" poster="media/m_tire.webp?v=7" width="416" height="416" muted loop playsinline preload="none" aria-label="A light moves across a muddy tire"></video><figcaption>Dry mud between the lugs</figcaption></figure>
   </div>
 </section>
 
-<section class="course" id="tutorial">
-  <div class="w head">
-    <h2>A tutorial from the first click to the export.</h2>
-    <p>Ten minutes, narrated, with subtitles. Two gray models become the picture at the top of this page. Click a chapter to start there.</p>
-  </div>
-  <div class="m film" data-film="tutorial"><button type="button" style="background-image:url(media/tutorial.webp)"><span>Start the tutorial, 10:10</span></button></div>
-  <div class="w"><ol id="chapters"></ol></div>
-</section>
-
-<section class="w buy" id="limits">
-  <h2>Read this before you buy.</h2>
-  <ul>
-    <li><b>Tested on one kind of computer</b>Windows with an NVIDIA card. Nobody has tried it on AMD, Intel, a Mac or Linux yet. Please ask first.</li>
-    <li><b>No pen test yet</b>The brush reads pressure the way Blender delivers it, but it has not been tried with a real tablet.</li>
-    <li><b>It does not open other programs' projects</b>No project files and no material files of other painting programs.</li>
-    <li><b>Heavy models make you wait</b>With two million triangles, Blender stands still for about five seconds at the first setup. Without usable UVs it takes longer.</li>
-    <li><b>Falling brushes have a limit</b>Rain, sand and sparks work on models of up to 1.5 million triangles.</li>
-    <li><b>Anisotropy shows in Cycles only</b>It is exported, but Blender's fast viewport does not draw it.</li>
-    <li><b>A photo is a start, not a scan</b>Relief and gloss from a single picture are estimates. Look at them and move the sliders.</li>
-    <li><b>Small screens show less</b>On a screen 1366 pixels wide everything works, but the bar above the model keeps only the main brush settings. The others stay in the panel at the right.</li>
-  </ul>
-</section>
-
-<section class="w" id="questions">
-  <h2>Questions.</h2>
-  <div class="qa">
-    <div><h3>Do I need UVs?</h3><p>No. A model without them is unwrapped for you. If it has some, they are used as they are.</p></div>
-    <div><h3>Does it change my mesh?</h3><p>Faces and points stay. A new UV map is added when there is none, or when several objects share one texture and overlap.</p></div>
-    <div><h3>Does the result need the add-on?</h3><p>No. The textures are ordinary pictures in an ordinary Blender material. You can render and export without it. To change the layers you need it.</p></div>
-    <div><h3>May I sell what I make?</h3><p>Yes. The add-on is GPL-3.0-or-later, its presets may be used in commercial work, and what you paint is yours.</p></div>
-    <div><h3>Can I add my own materials?</h3><p>Yes. The first field of the shelf is called Add Yours. It saves the material on your model with its sliders, makes one from a photo, takes over your ordinary Blender materials, or imports pictures, brushes and packs.</p></div>
-    <div><h3>Will an update delete my own materials?</h3><p>No. They are kept in Blender's data folder, or in one folder of your choice for all Blender versions.</p></div>
-    <div><h3>Does it need the internet?</h3><p>No. No account, no subscription, and nothing is sent anywhere.</p></div>
-    <div><h3>Where do the presets come from?</h3><p>They were made for Alchemy Painter. Nothing in the package is taken from another library.</p></div>
-    <div><h3>How do I install it?</h3><p>Leave the zip as it is and drag it into the Blender window. The <a href="docs.html">documentation</a> goes on from there.</p></div>
-  </div>
-</section>
-
-<footer class="end">
+<section class="f bone" id="materials">
+  <div class="m"><video data-src="media/balls.mp4?v=7" poster="media/balls.jpg?v=7" width="832" height="400" muted loop playsinline preload="none" aria-label="Three preview models change from one smart material to the next"></video></div>
   <div class="w">
-    <div class="cols small">
-      <div>
-        <p>Alchemy Painter <span data-release="version">1.0.0</span> for Blender 4.5 to 5.3, by Blender Procedural. Questions before or after you buy: use the contact button on the store page.</p>
-        <p><a href="docs.html">Documentation</a> · <a href="docs.html#changes">Changes</a></p>
-        <p>Models: Monster Truck by vvaris, CC0. The spaceship is a model bought for these pictures; it is not part of the package.</p>
-      </div>
-      <div>
-        <p>The big pictures are Cycles renders. The truck and the ship wear textures made with Alchemy Painter; the walls and the floor of the hangar use textures from its shelf. Lights, the planet and small parts of the hangar are plain Blender materials.</p>
+    <h2>Smart materials know the shape of your model.</h2>
+    <p style="margin-top:24px;max-width:640px">253 of the 294 materials read its edges, gaps and direction, so paint chips where it would be touched and dust lies where it would fall.</p>
+    <ul class="balls">
+      <li><img src="images/balls/abandoned_car.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Abandoned Car</li>
+      <li><img src="images/balls/painted_yellow.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Painted Yellow</li>
+      <li><img src="images/balls/battle_damage.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Battle Damage</li>
+      <li><img src="images/balls/racing_stripes.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Racing Stripes</li>
+      <li><img src="images/balls/fire_hydrant.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Fire Hydrant</li>
+      <li><img src="images/balls/polished_gold.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Polished Gold</li>
+      <li><img src="images/balls/rusted_machine.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Rusted Machine</li>
+      <li><img src="images/balls/ancient_bronze.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Ancient Bronze</li>
+      <li><img src="images/balls/copper_roof.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Copper Roof</li>
+      <li><img src="images/balls/damascus_blade.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Damascus Blade</li>
+      <li><img src="images/balls/burnt_exhaust.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Burnt Exhaust</li>
+      <li><img src="images/balls/treasure_gold.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Treasure Gold</li>
+      <li><img src="images/balls/steampunk.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Steampunk</li>
+      <li><img src="images/balls/enchanted_sword.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Enchanted Sword</li>
+      <li><img src="images/balls/anodized_aluminum.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Anodized Aluminum</li>
+      <li><img src="images/balls/starship_hull.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Starship Hull</li>
+      <li><img src="images/balls/robot_armor.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Robot Armor</li>
+      <li><img src="images/balls/reactor_core.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Reactor Core</li>
+      <li><img src="images/balls/alien_alloy.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Alien Alloy</li>
+      <li><img src="images/balls/racing_carbon.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Racing Carbon</li>
+      <li><img src="images/balls/old_painted_wood.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Old Painted Wood</li>
+      <li><img src="images/balls/old_parquet.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Old Parquet</li>
+      <li><img src="images/balls/carved_walnut.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Carved Walnut</li>
+      <li><img src="images/balls/barn_door.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Barn Door</li>
+      <li><img src="images/balls/pirate_chest.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Old Pirate Chest</li>
+      <li><img src="images/balls/castle_ruin.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Castle Ruin</li>
+      <li><img src="images/balls/carved_jade.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Carved Jade</li>
+      <li><img src="images/balls/amethyst.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Amethyst</li>
+      <li><img src="images/balls/garden_statue.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Garden Statue</li>
+      <li><img src="images/balls/sandstone_idol.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Sandstone Idol</li>
+      <li><img src="images/balls/blue_porcelain.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Blue Porcelain</li>
+      <li><img src="images/balls/kintsugi.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Kintsugi</li>
+      <li><img src="images/balls/mosaic_table.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Mosaic Table</li>
+      <li><img src="images/balls/raku_bowl.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Raku Bowl</li>
+      <li><img src="images/balls/cathedral_glass.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Cathedral Glass</li>
+      <li><img src="images/balls/wool_sweater.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Wool Sweater</li>
+      <li><img src="images/balls/worn_denim.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Worn Denim</li>
+      <li><img src="images/balls/royal_velvet.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Royal Velvet</li>
+      <li><img src="images/balls/kilim_rug.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Kilim Rug</li>
+      <li><img src="images/balls/running_shoe.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Running Shoe</li>
+      <li><img src="images/balls/marbled_box.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Marbled Box</li>
+      <li><img src="images/balls/toy_bricks.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Toy Bricks</li>
+      <li><img src="images/balls/clay_figure.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Clay Figure</li>
+      <li><img src="images/balls/inlaid_box.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Nacre Box</li>
+      <li><img src="images/balls/chalkboard.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Chalkboard</li>
+      <li><img src="images/balls/molten_rock.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Molten Rock</li>
+      <li><img src="images/balls/mossy_stone.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Mossy Stone</li>
+      <li><img src="images/balls/glacier_ice.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Glacier Ice</li>
+      <li><img src="images/balls/snowy_rock.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Snowy Rock</li>
+      <li><img src="images/balls/wet_cobble.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Wet Cobble</li>
+      <li><img src="images/balls/dragon_scales.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Dragon Scales</li>
+      <li><img src="images/balls/koi_fish.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Koi Fish</li>
+      <li><img src="images/balls/frog_skin.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Frog Skin</li>
+      <li><img src="images/balls/turtle_shell.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Turtle Shell</li>
+      <li><img src="images/balls/toxic_slime.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Toxic Slime</li>
+      <li><img src="images/balls/frosted_donut.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Frosted Donut</li>
+      <li><img src="images/balls/gingerbread_house.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Gingerbread House</li>
+      <li><img src="images/balls/dripping_honey.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Dripping Honey</li>
+      <li><img src="images/balls/stylized_stone.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Stylized Stone</li>
+      <li><img src="images/balls/comic_ink.webp?v=7" width="320" height="320" loading="lazy" decoding="async" alt="">Comic Ink</li>
+    </ul>
+    <p class="small">60 of the 253 smart materials. Every one has its own sliders for color, wear and dirt.</p>
+    <div class="rule"><h3>Fifteen groups, and more shelves</h3><ul class="names small"><li>Painted, 19</li><li>Metal, 36</li><li>Sci-Fi, 19</li><li>Wood, 19</li><li>Stone, 18</li><li>Ground, 16</li><li>Natural, 17</li><li>Organic, 17</li><li>Fabric, 21</li><li>Ceramic, 19</li><li>Plastic, 17</li><li>Craft, 17</li><li>Food, 11</li><li>Stylized, 18</li><li>Basic, 30</li><li><b>211 tileable textures</b></li><li><b>254 brushes</b></li><li><b>133 stamps</b></li><li><b>154 brush shapes</b></li><li><b>48 smart masks</b></li><li><b>33 filters</b></li></ul></div>
+    <div class="rule">
+      <h3>And room for yours</h3>
+      <div class="cols small" style="margin-top:14px">
+        <p>Move the sliders until the paint is yours, click Add Yours, the first field of the shelf, and choose Save This Material. From then on it stands beside the others, in every file.</p>
+        <p>A photo of a wall can join them the same way, as well as the materials you already have in Blender, downloaded textures, brushes and logos, or a pack from a friend.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="f dark" id="brushes">
+  <div class="w">
+    <h2>Thirty-one brushes obey gravity.</h2>
+    <div class="rows">
+      <div class="five"><video data-src="media/phys_1.mp4?v=7" poster="media/phys_1.webp?v=7" width="768" height="152" muted loop playsinline preload="none" aria-label="Heavy Rain, Drizzle, Condensation, Burst Pipe and Falling Snow, each at work on a truck or a spaceship"></video><ul><li>Heavy Rain</li><li>Drizzle</li><li>Condensation</li><li>Burst Pipe</li><li>Falling Snow</li></ul></div>
+      <div class="five"><video data-src="media/phys_2.mp4?v=7" poster="media/phys_2.webp?v=7" width="768" height="152" muted loop playsinline preload="none" aria-label="Wet Snow, Sand Pour, Gravel Spill, Dust Fall and Fine Ash, each at work on a truck or a spaceship"></video><ul><li>Wet Snow</li><li>Sand Pour</li><li>Gravel Spill</li><li>Dust Fall</li><li>Fine Ash</li></ul></div>
+      <div class="five"><video data-src="media/phys_3.mp4?v=7" poster="media/phys_3.webp?v=7" width="768" height="152" muted loop playsinline preload="none" aria-label="Flour, Desert Wind, Mud Throw, Honey and Slime Flow, each at work on a truck or a spaceship"></video><ul><li>Flour</li><li>Desert Wind</li><li>Mud Throw</li><li>Honey</li><li>Slime Flow</li></ul></div>
+      <div class="five"><video data-src="media/phys_4.mp4?v=7" poster="media/phys_4.webp?v=7" width="768" height="152" muted loop playsinline preload="none" aria-label="Tar, Thick Paint, Thin Paint, Coffee Spill and Fresh Blood, each at work on a truck or a spaceship"></video><ul><li>Tar</li><li>Thick Paint</li><li>Thin Paint</li><li>Coffee Spill</li><li>Fresh Blood</li></ul></div>
+      <div class="five"><video data-src="media/phys_5.mp4?v=7" poster="media/phys_5.webp?v=7" width="768" height="152" muted loop playsinline preload="none" aria-label="Rusty Water, Lava Flow, Embers, Grinder Sparks and Welding Sparks, each at work on a truck or a spaceship"></video><ul><li>Rusty Water</li><li>Lava Flow</li><li>Embers</li><li>Grinder Sparks</li><li>Welding Sparks</li></ul></div>
+      <div class="five"><video data-src="media/phys_6.mp4?v=7" poster="media/phys_6.webp?v=7" width="768" height="152" muted loop playsinline preload="none" aria-label="Laser Burn, Metal Shot, Frost Growth, Root Network and Blue Veins, each at work on a truck or a spaceship"></video><ul><li>Laser Burn</li><li>Metal Shot</li><li>Frost Growth</li><li>Root Network</li><li>Blue Veins</li></ul></div>
+      <div class="five"><video data-src="media/phys_7.mp4?v=7" poster="media/phys_7.webp?v=7" width="768" height="152" muted loop playsinline preload="none" aria-label="Static Discharge, Weather: Rain, Weather: Snow, Weather: Dust and Weather: Splashes, each at work on a truck or a spaceship"></video><ul><li>Static Discharge</li><li>Weather: Rain</li><li>Weather: Snow</li><li>Weather: Dust</li><li>Weather: Splashes</li></ul></div>
+      <div class="trio"><video data-src="media/phys_s1.mp4?v=7" poster="media/phys_s1.webp?v=7" width="364" height="120" muted loop playsinline preload="none" aria-label="Heavy Rain, Drizzle and Condensation, each at work on a truck or a spaceship"></video><ul><li>Heavy Rain</li><li>Drizzle</li><li>Condensation</li></ul></div>
+      <div class="trio"><video data-src="media/phys_s2.mp4?v=7" poster="media/phys_s2.webp?v=7" width="364" height="120" muted loop playsinline preload="none" aria-label="Burst Pipe, Falling Snow and Wet Snow, each at work on a truck or a spaceship"></video><ul><li>Burst Pipe</li><li>Falling Snow</li><li>Wet Snow</li></ul></div>
+      <div class="trio"><video data-src="media/phys_s3.mp4?v=7" poster="media/phys_s3.webp?v=7" width="364" height="120" muted loop playsinline preload="none" aria-label="Sand Pour, Gravel Spill and Dust Fall, each at work on a truck or a spaceship"></video><ul><li>Sand Pour</li><li>Gravel Spill</li><li>Dust Fall</li></ul></div>
+      <div class="trio"><video data-src="media/phys_s4.mp4?v=7" poster="media/phys_s4.webp?v=7" width="364" height="120" muted loop playsinline preload="none" aria-label="Fine Ash, Flour and Desert Wind, each at work on a truck or a spaceship"></video><ul><li>Fine Ash</li><li>Flour</li><li>Desert Wind</li></ul></div>
+      <div class="trio"><video data-src="media/phys_s5.mp4?v=7" poster="media/phys_s5.webp?v=7" width="364" height="120" muted loop playsinline preload="none" aria-label="Mud Throw, Honey and Slime Flow, each at work on a truck or a spaceship"></video><ul><li>Mud Throw</li><li>Honey</li><li>Slime Flow</li></ul></div>
+      <div class="trio"><video data-src="media/phys_s6.mp4?v=7" poster="media/phys_s6.webp?v=7" width="364" height="120" muted loop playsinline preload="none" aria-label="Tar, Thick Paint and Thin Paint, each at work on a truck or a spaceship"></video><ul><li>Tar</li><li>Thick Paint</li><li>Thin Paint</li></ul></div>
+      <div class="trio"><video data-src="media/phys_s7.mp4?v=7" poster="media/phys_s7.webp?v=7" width="364" height="120" muted loop playsinline preload="none" aria-label="Coffee Spill, Fresh Blood and Rusty Water, each at work on a truck or a spaceship"></video><ul><li>Coffee Spill</li><li>Fresh Blood</li><li>Rusty Water</li></ul></div>
+      <div class="trio"><video data-src="media/phys_s8.mp4?v=7" poster="media/phys_s8.webp?v=7" width="364" height="120" muted loop playsinline preload="none" aria-label="Lava Flow, Embers and Grinder Sparks, each at work on a truck or a spaceship"></video><ul><li>Lava Flow</li><li>Embers</li><li>Grinder Sparks</li></ul></div>
+      <div class="trio"><video data-src="media/phys_s9.mp4?v=7" poster="media/phys_s9.webp?v=7" width="364" height="120" muted loop playsinline preload="none" aria-label="Welding Sparks, Laser Burn and Metal Shot, each at work on a truck or a spaceship"></video><ul><li>Welding Sparks</li><li>Laser Burn</li><li>Metal Shot</li></ul></div>
+      <div class="trio"><video data-src="media/phys_s10.mp4?v=7" poster="media/phys_s10.webp?v=7" width="364" height="120" muted loop playsinline preload="none" aria-label="Frost Growth, Root Network and Blue Veins, each at work on a truck or a spaceship"></video><ul><li>Frost Growth</li><li>Root Network</li><li>Blue Veins</li></ul></div>
+      <div class="trio"><video data-src="media/phys_s11.mp4?v=7" poster="media/phys_s11.webp?v=7" width="364" height="120" muted loop playsinline preload="none" aria-label="Static Discharge, Weather: Rain and Weather: Snow, each at work on a truck or a spaceship"></video><ul><li>Static Discharge</li><li>Weather: Rain</li><li>Weather: Snow</li></ul></div>
+      <div class="trio"><video data-src="media/phys_s12.mp4?v=7" poster="media/phys_s12.webp?v=7" width="242" height="120" muted loop playsinline preload="none" aria-label="Weather: Dust and Weather: Splashes, each at work on a truck or a spaceship" style="width:66.484%"></video><ul><li>Weather: Dust</li><li>Weather: Splashes</li></ul></div>
+    </div>
+    <p class="small" style="margin-top:22px;color:rgba(251,250,247,.7)">For these small pictures some brushes were set stronger or in another color than on the shelf.</p>
+  </div>
+</section>
+
+<section class="f blue" id="window">
+  <div class="m view"><video id="ui" width="832" height="455" muted playsinline preload="none" poster="media/ui_dress.webp?v=7" aria-label="A recording of the add-on in Blender"></video></div>
+  <div class="w" style="padding-top:22px">
+    <p class="about" id="uiabout" aria-live="polite">Select the truck and press one button. Tires, glass and metal are recognized by their names and materials, and every part gets a paint of its own.</p>
+    <div class="list" id="uilist"><button type="button" data-k="dress" data-t="Select the truck and press one button. Tires, glass and metal are recognized by their names and materials, and every part gets a paint of its own.">Dress the model</button><button type="button" data-k="controls" data-t="Color, wear, rust and dirt of a material, as a few sliders right over the view. One slider can move many layers at once.">Smart controls</button><button type="button" data-k="faces" data-t="Click the hood, and only the hood turns white. The layer belongs to the whole truck, its mask shows it on these faces only.">Mask from faces</button><button type="button" data-k="masks" data-t="Mud climbs up from the wheels. The mask knows which way is up; how much, how hard and how rough are sliders.">Smart masks</button><button type="button" data-k="decals" data-t="A number, a sign, the name on the tail. They lie on the model like stickers, and you can move, turn and swap them later.">Decals</button><button type="button" data-k="stamps" data-t="Hatches and vents with color, metal and height. Click where they belong. The hull does not gain a polygon.">Stamps</button><button type="button" data-k="weld" data-t="A weld with color, metal and height in a single stroke. Tape, stitches, grease and mud work the same way.">One stroke</button><button type="button" data-k="path" data-t="Move a point, and the light strip follows. Zippers, welds and cables can follow a curve too.">Paint along a curve</button><button type="button" data-k="weather" data-t="A shower over the whole truck. The drops run down over its shape and leave a paint layer of their own.">Weather</button><button type="button" data-k="colors" data-t="Another palette with every click, until one of them is right. Wear, rust and dirt stay where they are.">New colors</button><button type="button" data-k="nodes" data-t="The hull plates are a graph. Move the seams, change the plates, and the ship follows.">Textures from nodes</button><button type="button" data-k="photo" data-t="A picture of planks becomes the truck bed: straightened, freed of its light, repeating, with height, normal and roughness.">Material from a photo</button><button type="button" data-k="own" data-t="The paint of the truck gets a name and a place on the shelf. A moment later it lies on the wings of the ship.">Save your own</button><button type="button" data-k="filters" data-t="Painted by hand, then inked. Filters stay live: switch one off, and what lies below is untouched.">Filters</button><button type="button" data-k="export" data-t="Choose the engine and press one button. The layers are calculated again at the size you want, up to 8K.">Export</button></div>
+    <p class="note small" style="margin-top:18px">Recorded in Blender 5.3 while the truck and the ship were painted. The pauses are cut out, so take the recordings for what happens and not for how long it takes.</p>
+    <div class="parts rule"><div><h3>Paint</h3><p class="small">Color, metal, roughness, height and glow in one stroke, across UV seams and from part to part. Erase, fill, project, smudge, clone, blur. Pressure, scatter, lazy mouse, mirror and radial symmetry.</p></div><div><h3>Stack</h3><p class="small">Layers and groups with blend modes, opacity for each channel and several masks each. 33 filters that stay live. Decals that bend round a pipe, words in any font, your logo as an SVG file.</p></div><div><h3>Wear</h3><p class="small">48 smart masks for chipped edges, dust, dirt and leaks. A mask can read other layers, so grime gathers in what you carve. Round Edges softens hard corners and leaves the mesh alone.</p></div><div><h3>Build</h3><p class="small">A node editor with 83 nodes for textures that repeat without a seam, live on the model. 211 are on the shelf. Mix two by their height, or lay water, snow, dust and cracks over one.</p></div><div><h3>From a photo</h3><p class="small">One picture of a wall becomes a material that repeats, with height, normal and roughness. It is worked out on your own computer, by measuring the picture. Nothing is uploaded.</p></div><div><h3>Finish</h3><p class="small">Bakes what it needs by itself, also from a high poly model. 15 export presets, UDIM tiles, PNG, TGA, EXR, and PSD with layers. A studio picture, a turning film, a sheet of all textures.</p></div></div>
+  </div>
+</section>
+
+<section class="f green course" id="course">
+  <div class="w">
+    <h2>Ten minutes, from the first click to the export.</h2>
+    <div class="film">
+      <iframe id="lesson" src="https://www.youtube-nocookie.com/embed/HVyLVj2p3sc?rel=0&amp;enablejsapi=1" title="The Alchemy Painter tutorial, 10:10" width="832" height="468" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+    </div>
+    <p class="now small"><span id="lessonname">Introduction</span><span>Pick a chapter and press play. Narrated in English</span></p>
+    <div class="less" id="lessons" data-c="HVyLVj2p3sc"><div><h3>Get started <span>3:23</span></h3><button type="button" data-s="0">Introduction <span>0:00</span></button><button type="button" data-s="33">Installation and workspace <span>0:33</span></button><button type="button" data-s="64">Your first material <span>1:04</span></button><button type="button" data-s="140">Layers and masks <span>2:20</span></button></div><div><h3>The truck <span>2:18</span></h3><button type="button" data-s="203">Decals and stamps <span>3:23</span></button><button type="button" data-s="247">Painting by hand <span>4:07</span></button><button type="button" data-s="294">Physics brushes <span>4:54</span></button></div><div><h3>The ship <span>4:29</span></h3><button type="button" data-s="341">The spaceship <span>5:41</span></button><button type="button" data-s="435">Your own materials <span>7:15</span></button><button type="button" data-s="500">Five useful features <span>8:20</span></button><button type="button" data-s="549">Export and render <span>9:09</span></button></div></div>
+    <p class="note small">Two gray models become the pictures at the top of this page. Nothing is skipped: installing, materials, masks, decals, brushes, your own materials, the textures for a game engine.</p>
+  </div>
+</section>
+
+<section class="f grey" id="speed">
+  <div class="w">
+    <h2>It is real time. This is how long a stroke takes.</h2>
+    <table class="bars">
+      <thead><tr><th>At 2K, unless noted</th><th>Time it takes</th></tr></thead>
+      <tbody><tr><th scope="row">A stroke, with twenty layers</th><td><i style="--n:3"></i><b>17 ms</b></td></tr><tr><th scope="row">A slider of a material</th><td><i style="--n:3"></i><b>10 ms</b></td></tr><tr><th scope="row">Ten layers, calculated again</th><td><i style="--n:13"></i><b>0.08 s</b></td></tr><tr><th scope="row">Export of a 4K set</th><td><i style="--n:162"></i><b>1.0 s</b></td></tr><tr><th scope="row">A new model, measured and ready</th><td><i style="--n:340"></i><b>2.1 s</b></td></tr></tbody>
+    </table>
+    <p class="small">GeForce RTX 5080, Blender 5.3. The middle value of several runs on a test model of 99,000 triangles, for the stroke of 9,800 triangles with ten layers above it and ten below. Measured: from the movement of the brush until the view is drawn; one new texture set with all its mesh maps; one set written with the preset for Unreal Engine. Heavier models take longer, see below.</p>
+    <dl class="need">
+      <div><dt>Blender</dt><dd>4.5 to 5.3, tested in 4.5, 5.1, 5.2 and 5.3. Painting is quickest in 5.2 and newer: the older ones copy every picture through the main memory, which you notice at 4K.</dd></div>
+      <div><dt>System</dt><dd>Tested on Windows. Mac and Linux are not tested yet.</dd></div>
+      <div><dt>Graphics card</dt><dd>Developed and tested on a GeForce RTX 5080. 8 GB of memory or more is recommended. AMD and Intel are not tested yet.</dd></div>
+      <div><dt>Install</dt><dd>One <span data-release="size">17 MB</span> zip. No internet, no account, nothing else to download. Everything on the shelf is calculated by the add-on.</dd></div>
+      <div><dt>License</dt><dd>GPL-3.0-or-later. What you paint is yours, also in commercial work.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="f yellow limits" id="limits">
+  <div class="w">
+    <h2>Read this before you buy.</h2>
+    <p style="margin-top:18px;max-width:520px">This is the first version. These are the things it does not do, does not do well, or was never tested for.</p>
+    <ul><li>It was tested on one kind of computer: Windows with an NVIDIA card. Nobody has tried it on AMD, Intel, a Mac or Linux yet. Please ask before you buy it for one of them.</li><li>The brush reads the pressure of a pen the way Blender delivers it, but it has not been tried with a real tablet.</li><li>It does not open project files or material files of other painting programs.</li><li>Heavy models make you wait. With two million triangles, Blender stands still for about five seconds at the first setup, and longer when the model has no usable UVs.</li><li>Rain, sand and sparks work on models of up to 1.5 million triangles.</li><li>In Blender 4.5 and 5.1 painting is slower than in 5.2 and 5.3, above all at 4K.</li><li>Anisotropy shows in Cycles only. It is exported, but Blender’s fast viewport does not draw it.</li><li>Relief and gloss from a single photo are estimates. Look at them and move the sliders.</li><li>On a screen 1366 pixels wide everything works, but the bar above the model keeps only the main settings of the brush. The others stay in the panel at the right.</li></ul>
+  </div>
+</section>
+
+<section class="f grey" id="questions">
+  <div class="w">
+    <h2>Questions</h2>
+    <div class="qa"><div><h3>Do I need UVs?</h3><p>No. A model without them is unwrapped for you. If it has some, they are used as they are.</p></div><div><h3>Does it change my mesh?</h3><p>Faces and points stay. A UV map is added when there is none, or when several objects share one texture and overlap.</p></div><div><h3>Does the result need the add-on?</h3><p>No. The textures are ordinary pictures in an ordinary Blender material. You can render and export without it. To change the layers you need it.</p></div><div><h3>May I sell what I make?</h3><p>Yes. The presets may be used in commercial work, and what you paint is yours. The GPL covers the add-on’s code.</p></div><div><h3>What if my model changes?</h3><p>Edit it and press Reload the Model. The new shape comes in, and every stroke you have painted is laid on it again.</p></div><div><h3>Can I add my own materials?</h3><p>Yes: from the layers on your model, from a photo, from the materials you have in Blender, or from files and packs.</p></div><div><h3>Will an update delete them?</h3><p>No. They are kept in Blender’s data folder, or in one folder of your choice for all Blender versions.</p></div><div><h3>Does it need the internet?</h3><p>No. No account, no subscription, and nothing is sent anywhere.</p></div><div><h3>Where do the presets come from?</h3><p>They were made for Alchemy Painter. Nothing in the package is taken from another library.</p></div><div><h3>How do I install it?</h3><p>Leave the zip as it is and drag it into the Blender window. The documentation goes on from there.</p></div></div>
+    <dl class="need" style="margin-top:20px">
+      <div><dt>1.0.0</dt><dd>The first release: 294 materials, 211 textures, 254 brushes, 133 stamps, 48 smart masks and 33 filters. The <a href="docs.html">documentation</a> lists every change after this one.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<footer class="f orange end">
+  <div class="m">
+    <video data-src="media/end.mp4?v=7" poster="media/end.jpg?v=7" width="832" height="468" muted loop playsinline preload="none" aria-label="The painted truck turns on orange paper"></video>
+    <div class="over">
+      <h2>Start with a truck.</h2>
+      <p style="margin-top:16px">This one comes with the add-on, as an example file with all its layers. Open it and move a slider.</p>
+      <p class="go"><a href="#course">The tutorial</a><a href="docs.html">Documentation</a></p>
+    </div>
+  </div>
+  <div class="w small">
+    <p>© Blender Procedural. Alchemy Painter <span data-release="version">1.0.0</span> is an add-on for Blender. Questions before or after you buy: use the contact button on the store page. The pictures are Cycles renders; the truck and the ship wear textures made with Alchemy Painter. The truck is Monster Truck by vvaris (CC0). The spaceship is a model bought for these pictures and is not part of the package. Typeface: Inter, under the SIL Open Font License.</p>
   </div>
 </footer>
 
-<script src="assets/shelf.js?v=6"></script>
-<script src="assets/page.js?v=6"></script>
+<script src="assets/page.js?v=7"></script>
+<script src="assets/embed.js?v=7"></script>
+<script src="assets/loops.js?v=7"></script>
 </body>
 </html>
