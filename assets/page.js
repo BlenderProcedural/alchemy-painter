@@ -11,10 +11,8 @@
     new IntersectionObserver(function (e) { cb(e[e.length - 1].isIntersecting); }, o || {}).observe(node);
   }
 
-  // the tutorial is a YouTube player: a chapter moves it there, and the chapter it plays is underlined
-  var box = $('#lesson'), rows = all('#lessons button'), now = $('#lessonname'), home = 'https://www.youtube-nocookie.com', heard = false;
-  // in the store's frame a player may not start by itself before the visitor has pressed play in it: there the chapter is opened as the player's address
-  var framed = window.self !== window.top, played = false, id = $('#lessons').getAttribute('data-c');
+  // the tutorial is a YouTube player; the chapter it plays is underlined. A chapter itself is a link: it opens on YouTube at its minute
+  var box = $('#lesson'), rows = all('#lessons a'), now = $('#lessonname'), home = 'https://www.youtube-nocookie.com', id = $('#lessons').getAttribute('data-c');
   function tell(m) { box.contentWindow.postMessage(JSON.stringify(m), home); }
   function mark(t) {
     var hit = null;
@@ -22,23 +20,13 @@
     rows.forEach(function (r) { if (r === hit) r.setAttribute('aria-current', 'true'); else r.removeAttribute('aria-current'); });
     if (hit) now.textContent = hit.firstChild.textContent.trim();
   }
-  box.addEventListener('load', function () { heard = false; tell({ event: 'listening', id: 'lesson', channel: 'widget' }); });
+  box.addEventListener('load', function () { tell({ event: 'listening', id: 'lesson', channel: 'widget' }); });
   window.addEventListener('message', function (e) {
     if (e.source !== box.contentWindow || e.origin !== home) return;
-    heard = true;
     var m; try { m = JSON.parse(e.data); } catch (err) { return; }
     var i = m && m.info;
     if (!i) return;
-    if (i.playerState === 1) played = true;
     if (i.currentTime > 0) mark(i.currentTime);
-  });
-  rows.forEach(function (r) {
-    r.addEventListener('click', function () {
-      var t = +r.getAttribute('data-s');
-      if (heard && (played || !framed)) tell({ event: 'command', func: 'loadVideoById', args: [{ videoId: id, startSeconds: t }] });
-      else box.src = home + '/embed/' + id + '?rel=0&enablejsapi=1' + (framed ? '' : '&autoplay=1') + '&start=' + t;
-      mark(t);
-    });
   });
 
   // one project, step by step: the pictures lie on each other, a word above brings one up; until somebody clicks they follow each other

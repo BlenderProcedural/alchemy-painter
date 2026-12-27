@@ -120,15 +120,15 @@ p, dd, li { text-wrap: pretty; }
 .parts h3 { margin-bottom: 6px; }
 
 /* course */
-.course .less button { text-wrap: balance; }
+.course .less a { text-wrap: balance; }
 .course .film { margin-top: 34px; width: 832px; margin-left: -28px; }
 .course .now { display: flex; justify-content: space-between; margin: 14px 0 28px; min-height: 24px; }
 .less { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 28px; }
 .less h3 { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
 .less h3 span { font-weight: 400; }
-.less button { display: grid; grid-template-columns: 1fr auto; gap: 10px; width: 100%; padding: 7px 0; border-top: 1px solid rgba(251, 250, 247, .28); font-size: 15px; line-height: 1.35; }
-.less button span { opacity: .7; font-variant-numeric: tabular-nums; }
-.less button:hover, .less button[aria-current=true] { text-decoration: underline; text-underline-offset: .25em; }
+.less a { display: grid; grid-template-columns: 1fr auto; gap: 10px; width: 100%; padding: 7px 0; border-top: 1px solid rgba(251, 250, 247, .28); font-size: 15px; line-height: 1.35; }
+.less a span { opacity: .7; font-variant-numeric: tabular-nums; }
+.less a:hover, .less a[aria-current=true] { text-decoration: underline; text-underline-offset: .25em; }
 
 /* numbers */
 .bars { margin: 34px 0 20px; width: 100%; border-collapse: collapse; }
