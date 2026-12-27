@@ -100,57 +100,11 @@ p, dd, li { text-wrap: pretty; }
 .names { margin-top: 18px; column-count: 4; column-gap: 24px; list-style: none; }
 .rule { border-top: 1px solid currentColor; margin-top: 40px; padding-top: 18px; }
 
-/* the physics brushes: five in a row, one film for each row */
-.rows { margin-top: 30px; }
-.trio { display: none; }
-.five video, .trio video { width: 100%; height: auto; }
-.five ul, .trio ul { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); column-gap: 2px; padding: 6px 0 14px; }
-.trio ul { grid-template-columns: repeat(3, 1fr); }
-.five li, .trio li { font-size: 14px; font-weight: 600; line-height: 1.3; letter-spacing: -.02em; color: var(--white); }
-
-/* window viewer */
-.view { background: #1d1d1d; }
-.view video { aspect-ratio: 832 / 455; }
-.list { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 28px; margin-top: 26px; }
-.list button { display: block; width: 100%; padding: 9px 0; border-top: 1px solid rgba(251, 250, 247, .34); font-size: 20px; line-height: 1.2; font-weight: 600; letter-spacing: -.032em; opacity: .72; position: relative; }
-.list button:hover, .list button[aria-current=true] { opacity: 1; }
-.list button::before { content: ""; position: absolute; left: 0; top: -2px; height: 3px; width: 100%; background: currentColor; transform: scaleX(var(--p, 0)); transform-origin: 0 0; }
-.about { text-wrap: pretty; min-height: 82px; margin-top: 22px; font-size: 20px; line-height: 1.35; letter-spacing: -.022em; max-width: 660px; }
-.parts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px 28px; }
-.parts h3 { margin-bottom: 6px; }
-
-/* course */
-.course .less a { text-wrap: balance; }
-.course .film { margin-top: 34px; width: 832px; margin-left: -28px; }
-.course .now { display: flex; justify-content: space-between; margin: 14px 0 28px; min-height: 24px; }
-.less { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 28px; }
-.less h3 { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
-.less h3 span { font-weight: 400; }
-.less a { display: grid; grid-template-columns: 1fr auto; gap: 10px; width: 100%; padding: 7px 0; border-top: 1px solid rgba(251, 250, 247, .28); font-size: 15px; line-height: 1.35; }
-.less a span { opacity: .7; font-variant-numeric: tabular-nums; }
-.less a:hover, .less a[aria-current=true] { text-decoration: underline; text-underline-offset: .25em; }
-
-/* numbers */
-.bars { margin: 34px 0 20px; width: 100%; border-collapse: collapse; }
-.bars th, .bars td { text-align: left; font-weight: 400; padding: 10px 0; border-top: 1px solid rgba(20, 20, 22, .28); vertical-align: middle; font-variant-numeric: tabular-nums; }
-.bars thead th { border: 0; padding-top: 0; vertical-align: bottom; } .bars th:first-child { padding-right: 24px; } .bars tbody th { font-weight: 600; width: 318px; }
-.bars i { display: inline-block; width: calc(var(--n) * 1px); height: 22px; background: var(--orange); vertical-align: middle; margin-right: 12px; }
-.bars b { font-size: 20px; letter-spacing: -.03em; font-weight: 600; }
-dl.need { margin-top: 48px; } dl.need div { display: grid; grid-template-columns: 150px 1fr; padding: 13px 0; border-top: 1px solid rgba(20, 20, 22, .28); } dl.need dt { font-weight: 600; }
-
-/* limits, questions */
-.limits ul { list-style: none; column-count: 2; column-gap: 32px; margin-top: 34px; font-size: 15.5px; line-height: 1.45; }
-.limits li { break-inside: avoid; border-top: 1px solid rgba(20, 20, 22, .42); padding: 10px 0 14px; }
-.qa { column-count: 2; column-gap: 32px; margin-top: 34px; }
-.qa div { break-inside: avoid; padding-bottom: 26px; } .qa h3 { margin-bottom: 6px; font-size: 20px; } .qa p { font-size: 15.5px; line-height: 1.45; }
-
-/* end */
-.end .over { position: absolute; left: 560px; top: 48px; width: 250px; }
-.end .over p { font-size: 16px; }
-.end .go { margin-top: 24px; }
-.end .w { padding-top: 24px; padding-bottom: 34px; }
-
-.end .m > video { mask-image: linear-gradient(#000 80%, transparent); }
+/* the physics brushes: the first one as wide as the page, then rows of two and of three; two in a row on a phone */
+.rows { margin-top: 30px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px 16px; }
+.rows figure { margin: 0; grid-column: span 2; } .rows .a { grid-column: 1 / -1; } .rows .b { grid-column: span 3; }
+.rows video { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; } .rows .a video { aspect-ratio: 16 / 9; }
+.rows figcaption { padding-top: 7px; font-size: 15px; font-weight: 600; line-height: 1.3; letter-spacing: -.02em; color: var(--white); }
 
 /* wide window on the page's own address: the pictures fade into their field */
 .wide .cover .m > video { mask-image: linear-gradient(90deg, transparent, #000 1.4%, #000 98.6%, transparent); }
@@ -165,7 +119,7 @@ dl.need { margin-top: 48px; } dl.need div { display: grid; grid-template-columns
 .narrow .play b { font-size: 36px; } .narrow .play span { gap: 12px; } .narrow .play svg { width: 24px; height: 27px; } .narrow .course .now { flex-direction: column; } .narrow .play { padding: 0 20px 16px; }
 .narrow .pick { flex-wrap: wrap; gap: 8px 20px; } 
 .narrow .coat .over h2 { font-size: 36px; } .narrow .coat .over .small { margin-left: 0; font-size: 16px; } .narrow .coat .over { position: static; padding: 30px 20px 36px; background: var(--sky); } .narrow .coat .m { display: flex; flex-direction: column; }
-.narrow .balls { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 7px; margin: 26px 0 24px; } .narrow .balls li { font-size: 13px; } .narrow .steps { width: calc(100% + 40px); margin: 24px -20px 18px; } .narrow .rows { margin-top: 22px; } .narrow .five { display: none; } .narrow .trio { display: block; } .narrow .trio li { font-size: 13px; } .narrow .names { column-count: 2; }
+.narrow .balls { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 7px; margin: 26px 0 24px; } .narrow .balls li { font-size: 13px; } .narrow .steps { width: calc(100% + 40px); margin: 24px -20px 18px; } .narrow .rows { margin-top: 22px; gap: 14px 10px; } .narrow .rows .c { grid-column: span 3; } .narrow .names { column-count: 2; }
 .narrow .list { grid-template-columns: 1fr 1fr; column-gap: 18px; } .narrow .list button { font-size: 17px; }
 .narrow .course .film { width: calc(100% + 40px); margin-left: -20px; }
 .narrow .limits ul, .narrow .qa { column-count: 1; } .narrow .bars tbody th { width: 44%; } .narrow .bars i { width: calc(var(--n) * .3px); } .narrow dl.need div { grid-template-columns: 1fr; }

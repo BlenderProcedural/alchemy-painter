@@ -18,7 +18,7 @@ Inside a frame, `assets/embed.js` opens links in a new tab and posts `{type: "al
 - `docs.html`: the documentation, made from the user guide, with `assets/docs.css`
 - `release.js`: the version, the size and the YouTube ids of the two films. The ids stand in the iframes of `index.html` too
 - `embed-preview.html`: the page inside an 832 px column, as the store shows it
-- `media/`: silent loops with their first pictures (`ui_*` are recordings of Blender, `phys_1` ... the physics brushes, five in a film, `phys_s1` ... the same in rows of three for phones, the others renders), and `docs/`, the pictures of the documentation
+- `media/`: silent loops with their first pictures (`ui_*` are recordings of Blender, `b_*` the physics brushes, the others renders), and `docs/`, the pictures of the documentation
 - `images/balls/`: smart materials on the preview model of the shelf; `images/store/`: pictures of the store; `images/email/`: pictures of the launch email
 - `fonts/`: Inter, under the SIL Open Font License 1.1
 - `404.html`: what GitHub Pages shows for an address that does not exist
