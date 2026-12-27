@@ -17,14 +17,22 @@
   var h = document.documentElement, framed = window.self !== window.top || /[?&]embed=1/.test(location.search);
   if (framed) h.classList.add('framed');
   if (window.self !== window.top) h.classList.add('still');
+  var last = 0;
   function fit() {
     var w = window.innerWidth, narrow = !framed && w < 700;
+    if (!w || w === last) return;
+    last = w;
     h.classList.toggle('narrow', narrow);
     h.classList.toggle('wide', !framed && w > 1280);
     h.style.zoom = narrow ? 1 : (framed ? w / 832 : Math.min((w - 16) / 832, 1.5)).toFixed(4);
   }
+  function soon() { requestAnimationFrame(fit); }
   fit();
-  window.addEventListener('resize', fit);
+  // Opened in a background tab, a frame has no width yet while it loads: look again when it is drawn for the first time.
+  ['resize', 'load', 'pageshow', 'focus'].forEach(function (n) { window.addEventListener(n, fit); });
+  document.addEventListener('visibilitychange', soon);
+  document.addEventListener('DOMContentLoaded', soon);
+  if (window.ResizeObserver) new ResizeObserver(soon).observe(h);
 })();
 </script>
 <link rel="preload" href="fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
